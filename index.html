@@ -3684,7 +3684,12 @@
 
         /* ================= Live chain layer ================= */
         var rpcId = 1;
-        function rpcBatchChunk(calls) {
+        function isRateLimitError(err) {
+          if (!err) return false;
+          if (err.code === -32017) return true;
+          return /rate limit/i.test(String(err.message || ""));
+        }
+        function rpcBatchChunkOnce(calls) {
           var body = calls.map(function (c) {
             return { jsonrpc: "2.0", id: rpcId++, method: c.method, params: c.params };
           });
@@ -3694,31 +3699,74 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body)
           }).then(function (resp) {
+            if (resp.status === 429) {
+              return calls.map(function () {
+                return { result: null, error: { code: -32017, message: "Rate Limit Exceeded (HTTP 429)" } };
+              });
+            }
             if (!resp.ok) throw new Error("RPC HTTP " + resp.status);
-            return resp.json();
-          }).then(function (json) {
-            var arr = Array.isArray(json) ? json : [json];
-            var byId = {};
-            arr.forEach(function (r) { if (r && r.id != null) byId[r.id] = r; });
-            return ids.map(function (id) {
-              var r = byId[id];
-              if (!r) return { result: null, error: { message: "missing response" } };
-              return { result: (r.result === undefined ? null : r.result), error: r.error || null };
+            return resp.json().then(function (json) {
+              var arr = Array.isArray(json) ? json : [json];
+              var byId = {};
+              arr.forEach(function (r) { if (r && r.id != null) byId[r.id] = r; });
+              return ids.map(function (id) {
+                var r = byId[id];
+                if (!r) return { result: null, error: { message: "missing response" } };
+                return { result: (r.result === undefined ? null : r.result), error: r.error || null };
+              });
             });
           });
         }
+        /* The public RPC throttles bursts hard — in testing only ~5 requests
+           per second survived; a single 50-call batch lost ~90% of its calls
+           to "Rate Limit Exceeded" errors, which is why token names came back
+           empty. So every request goes through one shared paced queue: at
+           most 5 calls per HTTP request, ~850ms between request starts, and
+           rate-limited items are retried with backoff until they land. */
+        var CHUNK_SIZE = 5;
+        var CHUNK_GAP_MS = 850;
+        var RETRY_DELAYS = [1500, 3000, 6000, 10000];
+        var paceChain = Promise.resolve();
+        var lastChunkStart = 0;
+        function delayMs(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+        function scheduleChunk(calls) {
+          var run = function () {
+            var wait = Math.max(0, lastChunkStart + CHUNK_GAP_MS - Date.now());
+            return delayMs(wait).then(function () {
+              lastChunkStart = Date.now();
+              return rpcBatchChunkOnce(calls);
+            });
+          };
+          var p = paceChain.then(run, run);
+          paceChain = p.then(function () {}, function () {});
+          return p;
+        }
         function rpcBatch(calls) {
-          var CHUNK = 50;
-          var out = [];
-          var chain = Promise.resolve();
-          for (var i = 0; i < calls.length; i += CHUNK) {
-            (function (slice) {
+          if (!calls.length) return Promise.resolve([]);
+          var results = new Array(calls.length);
+          var pending = calls.map(function (c, i) { return { call: c, idx: i }; });
+          function attempt(list, round) {
+            var chunks = [];
+            for (var i = 0; i < list.length; i += CHUNK_SIZE) chunks.push(list.slice(i, i + CHUNK_SIZE));
+            var chain = Promise.resolve();
+            var failed = [];
+            chunks.forEach(function (chunk) {
               chain = chain.then(function () {
-                return rpcBatchChunk(slice).then(function (res) { out = out.concat(res); });
+                return scheduleChunk(chunk.map(function (p) { return p.call; })).then(function (res) {
+                  chunk.forEach(function (p, j) {
+                    var r = res[j] || { result: null, error: { message: "missing response" } };
+                    if (r.error && isRateLimitError(r.error) && round < RETRY_DELAYS.length) failed.push(p);
+                    else results[p.idx] = r;
+                  });
+                });
               });
-            })(calls.slice(i, i + CHUNK));
+            });
+            return chain.then(function () {
+              if (!failed.length) return;
+              return delayMs(RETRY_DELAYS[round]).then(function () { return attempt(failed, round + 1); });
+            });
           }
-          return chain.then(function () { return out; });
+          return attempt(pending, 0).then(function () { return results; });
         }
         function rpcSingle(method, params) {
           return rpcBatch([{ method: method, params: params }]).then(function (res) {
@@ -3796,41 +3844,61 @@
           });
         }
 
-        function enrichLogs(entries) {
+        function enrichLogs(entries, onSlice) {
           if (!entries.length) return Promise.resolve([]);
-          var uniq = {};
+          /* Work out which side of each pool is the launched token. Almost
+             every pool pairs its new token against the same quote asset
+             (WHYPE / a stablecoin), so the quote side is the address that
+             shows up in pool after pool. Only genuinely ambiguous pairs —
+             two rare addresses — need a symbol() lookup to tell the sides
+             apart. The old code called symbol() on every currency of every
+             pool (~160 calls before names even started), which the RPC's
+             rate limit killed almost entirely. */
+          var pairOf = [];
+          var freq = {};
           entries.forEach(function (en) {
-            var t = en.log.topics || [];
-            [t[2], t[3]].forEach(function (topic) {
-              if (!topic) return;
-              var a = addrFromHexPadded(topic);
-              if (!isZeroAddr(a)) uniq[a] = true;
-            });
+            var topics = en.log.topics || [];
+            if (topics.length < 4) { pairOf.push(null); return; }
+            var pair = [addrFromHexPadded(topics[2]), addrFromHexPadded(topics[3])]
+              .filter(function (a) { return !isZeroAddr(a); });
+            pairOf.push(pair.length ? pair : null);
+            pair.forEach(function (a) { freq[a] = (freq[a] || 0) + 1; });
           });
-          var uniqAddrs = Object.keys(uniq);
-          var symCalls = uniqAddrs.map(function (a) {
+          var quoteThreshold = Math.max(3, Math.ceil(entries.length * 0.2));
+          var isQuote = {};
+          Object.keys(freq).forEach(function (a) { if (freq[a] >= quoteThreshold) isQuote[a] = true; });
+          var needSym = {};
+          pairOf.forEach(function (pair) {
+            if (!pair || pair.length !== 2) return;
+            if (!isQuote[pair[0]] && !isQuote[pair[1]]) { needSym[pair[0]] = true; needSym[pair[1]] = true; }
+          });
+          var needAddrs = Object.keys(needSym);
+          var symCalls = needAddrs.map(function (a) {
             return { method: "eth_call", params: [{ to: a, data: SEL.symbol }, "latest"] };
           });
           return rpcBatch(symCalls).then(function (symRes) {
             var symbolByAddr = {};
-            uniqAddrs.forEach(function (a, i) {
+            needAddrs.forEach(function (a, i) {
               symbolByAddr[a] = (symRes[i] && !symRes[i].error) ? decodeString(symRes[i].result) : null;
             });
             var byToken = {};
-            entries.forEach(function (en) {
+            entries.forEach(function (en, ei) {
+              var pair = pairOf[ei];
+              if (!pair) return;
               var log = en.log;
               var topics = log.topics || [];
-              if (topics.length < 4) return;
-              var c0 = addrFromHexPadded(topics[2]);
-              var c1 = addrFromHexPadded(topics[3]);
-              var cands = [c0, c1].filter(function (a) { return !isZeroAddr(a); });
-              if (!cands.length) return;
+              var nonQuote = pair.filter(function (a) { return !isQuote[a]; });
               var token = null;
-              for (var i = 0; i < cands.length; i++) {
-                var sym = symbolByAddr[cands[i]];
-                if (sym && !EXCLUDED_SYMBOLS[String(sym).toUpperCase()]) { token = cands[i]; break; }
+              if (nonQuote.length === 1) token = nonQuote[0];
+              else if (nonQuote.length === 2) {
+                for (var i = 0; i < nonQuote.length; i++) {
+                  var sym = symbolByAddr[nonQuote[i]];
+                  if (sym && !EXCLUDED_SYMBOLS[String(sym).toUpperCase()]) { token = nonQuote[i]; break; }
+                }
+                if (!token) token = nonQuote[nonQuote.length - 1];
+              } else {
+                token = pair[pair.length - 1];
               }
-              if (!token) token = cands[cands.length - 1];
               var data = (log.data || "0x").slice(2);
               var words = [];
               for (var w = 0; w + 64 <= data.length; w += 64) words.push(data.slice(w, w + 64));
@@ -3840,66 +3908,80 @@
               if (!pad) pad = "Independent";
               var block = hexInt(log.blockNumber);
               var cand = {
-                token: token, name: null, symbol: symbolByAddr[token] || null,
+                token: token, name: null, symbol: null,
                 decimals: null, supply: null, launchpad: pad, block: block, ts: 0,
-                tx: log.transactionHash || "", pool_id: topics[1] || "",
-                _symFromPick: symbolByAddr[token] || null
+                tx: log.transactionHash || "", pool_id: topics[1] || ""
               };
               if (!byToken[token] || byToken[token].block < block) byToken[token] = cand;
             });
             var picked = Object.keys(byToken).map(function (k) { return byToken[k]; })
               .sort(function (a, b) { return b.block - a.block; }).slice(0, 200);
             if (!picked.length) return [];
-            var calls = [];
-            picked.forEach(function (c) {
-              calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.name }, "latest"] });
-              calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.decimals }, "latest"] });
-              calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.totalSupply }, "latest"] });
-              if (!c._symFromPick) calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.symbol }, "latest"] });
-            });
-            return rpcBatch(calls).then(function (res) {
-              var idx = 0;
-              picked.forEach(function (c) {
-                var nameRes = res[idx++], decRes = res[idx++], supRes = res[idx++];
-                var symRes2 = null;
-                if (!c._symFromPick) symRes2 = res[idx++];
-                c.name = (nameRes && !nameRes.error) ? decodeString(nameRes.result) : null;
-                c.decimals = (decRes && !decRes.error) ? decodeDecimals(decRes.result) : null;
-                if (symRes2) c.symbol = (!symRes2.error) ? decodeString(symRes2.result) : c.symbol;
-                c.supply = (supRes && !supRes.error) ? decodeSupply(supRes.result, c.decimals) : null;
-                if (c.decimals == null) c.decimals = 18;
-              });
-              var blockSet = {};
-              picked.forEach(function (c) { blockSet[c.block] = true; });
-              var blocks = Object.keys(blockSet).map(Number);
-              var bCalls = blocks.map(function (b) {
-                return { method: "eth_getBlockByNumber", params: [toHex(b), false] };
-              });
-              return rpcBatch(bCalls).then(function (bRes) {
-                var tsByBlock = {};
-                blocks.forEach(function (b, i) {
-                  var r = bRes[i];
-                  tsByBlock[b] = (r && !r.error && r.result && r.result.timestamp) ? hexInt(r.result.timestamp) : 0;
+            /* Enrich in slices, newest first, reporting each finished slice
+               through onSlice — the list goes live with real names as soon
+               as the first slice lands instead of waiting for all ~160
+               tokens to crawl through the rate-limited RPC. */
+            var SLICE = 20;
+            var all = [];
+            var chain = Promise.resolve();
+            for (var s = 0; s < picked.length; s += SLICE) {
+              (function (start) {
+                chain = chain.then(function () {
+                  var slice = picked.slice(start, start + SLICE);
+                  var calls = [];
+                  slice.forEach(function (c) {
+                    calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.name }, "latest"] });
+                    calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.symbol }, "latest"] });
+                    calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.decimals }, "latest"] });
+                    calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.totalSupply }, "latest"] });
+                  });
+                  return rpcBatch(calls).then(function (res) {
+                    var idx = 0;
+                    slice.forEach(function (c) {
+                      var nameRes = res[idx++], symRes = res[idx++], decRes = res[idx++], supRes = res[idx++];
+                      c.name = (nameRes && !nameRes.error) ? decodeString(nameRes.result) : null;
+                      c.symbol = (symRes && !symRes.error) ? decodeString(symRes.result) : null;
+                      c.decimals = (decRes && !decRes.error) ? decodeDecimals(decRes.result) : null;
+                      c.supply = (supRes && !supRes.error) ? decodeSupply(supRes.result, c.decimals) : null;
+                      if (c.decimals == null) c.decimals = 18;
+                    });
+                    var blockSet = {};
+                    slice.forEach(function (c) { blockSet[c.block] = true; });
+                    var blocks = Object.keys(blockSet).map(Number);
+                    var bCalls = blocks.map(function (b) {
+                      return { method: "eth_getBlockByNumber", params: [toHex(b), false] };
+                    });
+                    return rpcBatch(bCalls).then(function (bRes) {
+                      var tsByBlock = {};
+                      blocks.forEach(function (b, i) {
+                        var r = bRes[i];
+                        tsByBlock[b] = (r && !r.error && r.result && r.result.timestamp) ? hexInt(r.result.timestamp) : 0;
+                      });
+                      var launchesOut = slice.map(function (c) {
+                        var readable = !!(c.name && c.symbol);
+                        var supplySane = (c.supply != null && c.supply >= 1e5 && c.supply <= 1e12);
+                        var known = c.launchpad !== "Independent";
+                        var score = 40 + (known ? 20 : 0) + (readable ? 20 : 0) + (supplySane ? 20 : 0);
+                        return {
+                          token: c.token,
+                          name: c.name || c.symbol || "(unnamed)",
+                          symbol: c.symbol || "?",
+                          decimals: c.decimals, supply: c.supply, launchpad: c.launchpad,
+                          block: c.block, ts: tsByBlock[c.block] || 0,
+                          tx: c.tx, pool_id: c.pool_id,
+                          checks: { known_launchpad: known, metadata_readable: readable, supply_sane: supplySane },
+                          score: score
+                        };
+                      }).filter(function (l) { return l.ts > 0; });
+                      all = all.concat(launchesOut);
+                      if (onSlice && launchesOut.length) onSlice(launchesOut);
+                    });
+                  });
                 });
-                return picked.map(function (c) {
-                  var readable = !!(c.name && c.symbol);
-                  var supplySane = (c.supply != null && c.supply >= 1e5 && c.supply <= 1e12);
-                  var known = c.launchpad !== "Independent";
-                  var score = 40 + (known ? 20 : 0) + (readable ? 20 : 0) + (supplySane ? 20 : 0);
-                  return {
-                    token: c.token,
-                    name: c.name || c.symbol || "(unnamed)",
-                    symbol: c.symbol || "?",
-                    decimals: c.decimals, supply: c.supply, launchpad: c.launchpad,
-                    block: c.block, ts: tsByBlock[c.block] || 0,
-                    tx: c.tx, pool_id: c.pool_id,
-                    checks: { known_launchpad: known, metadata_readable: readable, supply_sane: supplySane },
-                    score: score
-                  };
-                }).filter(function (l) { return l.ts > 0; })
-                  .sort(function (a, b) { return (b.block - a.block) || (b.ts - a.ts); })
-                  .slice(0, 200);
-              });
+              })(s);
+            }
+            return chain.then(function () {
+              return all.sort(function (a, b) { return (b.block - a.block) || (b.ts - a.ts); }).slice(0, 200);
             });
           });
         }
@@ -3933,8 +4015,13 @@
           pillEl.classList.remove("is-live");
           liveStatusEl.textContent = "Snapshot — live unavailable";
         }
-        function applyLiveList(newList, head) {
-          launches = newList;
+        function mergeLive(fresh, head) {
+          var byToken = {};
+          launches.forEach(function (l) { byToken[l.token.toLowerCase()] = l; });
+          fresh.forEach(function (l) { byToken[l.token.toLowerCase()] = l; });
+          launches = Object.keys(byToken).map(function (k) { return byToken[k]; })
+            .sort(function (a, b) { return (b.block - a.block) || (b.ts - a.ts); })
+            .slice(0, 200);
           liveHead = head;
           lastScanned = head;
           lastLiveAt = Date.now();
@@ -3958,10 +4045,13 @@
               });
             });
           }).then(function (r) {
-            return enrichLogs(r.logs).then(function (newList) {
-              if (!newList.length) throw new Error("Live scan returned no launches");
-              applyLiveList(newList, r.head);
+            var delivered = false;
+            return enrichLogs(r.logs, function (slice) {
+              delivered = true;
+              mergeLive(slice, r.head);
               startPolling();
+            }).then(function () {
+              if (!delivered) throw new Error("Live scan returned no launches");
             });
           }).catch(function () {
             setOfflineUI();
