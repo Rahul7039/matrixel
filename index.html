@@ -77,6 +77,8 @@
       .chain-pill.is-offline { border-color: #4a3a1e; }
       .chain-pill.is-offline .dot { background: var(--amber); animation: none; box-shadow: none; }
       .chain-pill.is-offline #liveStatus { color: var(--amber); }
+      .live-meta { font-family: var(--mono); font-size: 0.74rem; font-weight: 500; color: var(--faint); white-space: nowrap; }
+      .chain-pill.is-live .live-meta { color: var(--muted); }
       .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); flex: none; animation: pulse 2.2s ease-in-out infinite; }
       @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(46,230,168,.45); } 55% { box-shadow: 0 0 0 7px rgba(46,230,168,0); } }
       @media (max-width: 680px) {
@@ -168,28 +170,20 @@
 
       /* ---------- ZYLOS promo strip ---------- */
       .zylos-strip {
-        margin-top: 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-        background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--teal);
-        border-radius: 10px; padding: 9px 16px; font-size: 0.88rem;
+        margin-top: 12px; display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+        padding: 10px 16px; font-size: 0.9rem;
       }
-      .zylos-strip .z-tag {
-        flex: none; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
-        color: var(--teal-ink); background: var(--teal); border-radius: 999px; padding: 3px 9px;
+      .zylos-strip .z-text { flex: 1 1 260px; min-width: 0; color: var(--muted); }
+      .zylos-strip .z-text b { color: var(--teal); font-weight: 800; letter-spacing: 0.02em; }
+      .zylos-strip .z-btn {
+        flex: none; display: inline-flex; align-items: center; gap: 6px;
+        border: 1px solid var(--teal); color: var(--teal); background: var(--bg-2);
+        border-radius: 9px; padding: 7px 14px; font-size: 0.84rem; font-weight: 700;
+        text-decoration: none; min-height: 2.25rem;
       }
-      .zylos-strip .z-text { flex: 1 1 260px; min-width: 0; color: var(--muted); line-height: 1.4; }
-      .zylos-strip .z-text b { color: var(--ink); }
-      .zylos-strip .z-text .z-name { color: var(--teal); font-weight: 800; letter-spacing: 0.04em; }
-      .zylos-open {
-        flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
-        border: 1px solid var(--teal); background: var(--bg-2); color: var(--teal);
-        border-radius: 9px; padding: 7px 14px; font-size: 0.84rem; font-weight: 800;
-        text-decoration: none; white-space: nowrap; min-height: 2.25rem;
-      }
-      .zylos-open:hover { background: var(--teal-deep); }
-      @media (max-width: 680px) {
-        .zylos-strip { gap: 9px; padding: 9px 12px; }
-        .zylos-open { margin-left: 0; }
-      }
+      .zylos-strip .z-btn:hover { background: var(--teal-deep); }
+      @media (max-width: 680px) { .zylos-strip { padding: 10px 14px; } }
 
       /* ---------- Scanner controls ---------- */
       .controls {
@@ -232,6 +226,8 @@
       .list { display: grid; gap: 10px; }
       .row { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; }
       .row:hover { border-color: var(--line); }
+      .row.is-new { border-color: var(--teal-deep); background: linear-gradient(0deg, rgba(46,230,168,.05), rgba(46,230,168,.05)), var(--panel); }
+      .new-badge { display: inline-block; vertical-align: 3px; margin-left: 8px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.09em; color: var(--teal-ink); background: var(--teal); border-radius: 5px; padding: 2px 6px; }
       .row.open { border-color: var(--teal-deep); }
       .row-main {
         width: 100%; background: none; border: 0; color: inherit; text-align: left; cursor: pointer;
@@ -332,7 +328,7 @@
             <div class="brand-sub">New-launch filter for the Elysium chain</div>
           </div>
         </div>
-        <div class="chain-pill" id="chainPill"><span class="dot" aria-hidden="true"></span><span id="liveStatus">Elysium · Chain 99901</span><span aria-hidden="true">·</span> Block <span class="mono" id="blockHeight">—</span></div>
+        <div class="chain-pill" id="chainPill"><span class="dot" aria-hidden="true"></span><span id="liveStatus">Elysium · Chain 99901</span><span aria-hidden="true">·</span> Block <span class="mono" id="blockHeight">—</span><span class="live-meta" id="liveMeta">connecting to live chain…</span></div>
       </div>
     </header>
 
@@ -348,10 +344,9 @@
           <button type="button" class="ca-copy" id="matrixCaCopy" title="Copy contract address">Copy</button>
         </div>
       </div>
-      <div class="zylos-strip" role="note" aria-label="ZYLOS — Elysium Token Checker">
-        <span class="z-tag">New</span>
-        <span class="z-text"><span class="z-name">ZYLOS</span> · <b>Elysium Token Checker</b>: paste any contract address, get a full on-chain report &amp; score</span>
-        <a class="zylos-open" href="https://zylos-checker.netlify.app" target="_blank" rel="noopener noreferrer">Open ZYLOS →</a>
+      <div class="zylos-strip" role="note" aria-label="ZYLOS token checker">
+        <span class="z-text"><b>NEW — ZYLOS</b> · Elysium Token Checker: paste any contract address, get a full on-chain report &amp; score</span>
+        <a class="z-btn" href="https://zylos-checker.netlify.app" target="_blank" rel="noopener">Open ZYLOS →</a>
       </div>
       <div class="intro">
         <h1>Every new Elysium launch, <span class="hl">checked on-chain.</span></h1>
@@ -3524,8 +3519,25 @@
         var liveHead = DATA.chain_block || 0;
         var lastScanned = DATA.chain_block || 0;
         var lastLiveAt = 0;
-        var pollStarted = false;
+        var timersStarted = false;
         var retryTimer = null;
+        var liveFailed = false;
+        var liveStale = false;
+        /* Live-refresh tuning: the first paint scans only the newest
+           FAST_BLOCKS blocks so fresh launches land within seconds; the
+           rest of the FULL_WINDOW backfills behind it in slices, newest
+           first. Polls then fetch only blocks after lastScanned, and a
+           full rescan runs every RESCAN_MS purely as a safety net. */
+        var FAST_BLOCKS = 3000;
+        var FULL_WINDOW = 18000;
+        var BACKFILL_SLICE = 3000;
+        var POLL_MS = 15000;
+        var RESCAN_MS = 180000;
+        var NEW_MS = 12000;
+        var newMarks = {};
+        var partialInfo = {};
+        var lastKnownTs = { block: 0, ts: 0 };
+        var nextPollAt = 0;
 
         function fmtNum(n) { return Number(n).toLocaleString("en-US"); }
         function fmtDateTime(ts) {
@@ -3567,6 +3579,7 @@
         var blockEl = document.getElementById("blockHeight");
         var pillEl = document.getElementById("chainPill");
         var liveStatusEl = document.getElementById("liveStatus");
+        var liveMetaEl = document.getElementById("liveMeta");
         var snapshotLineEl = document.getElementById("snapshotLine");
         var listEl = document.getElementById("list");
         var countEl = document.getElementById("countLine");
@@ -3651,9 +3664,10 @@
               (c.known_launchpad ? "+ 20 launchpad " : "") + (c.metadata_readable ? "+ 20 readable " : "") + (c.supply_sane ? "+ 20 supply" : "") +
               ' = <b>' + l.score + " / 100</b></div></div>" +
             "</div></div>";
-          return '<article class="row">' +
+          var isNew = !!newMarks[(l.token || "").toLowerCase()];
+          return '<article class="row' + (isNew ? " is-new" : "") + '">' +
             '<button type="button" class="row-main" aria-expanded="false">' +
-              '<span class="ident"><span class="nm">' + esc(l.name || "(unnamed)") + '</span><br><span class="sym">$' + esc(l.symbol || "?") + "</span></span>" +
+              '<span class="ident"><span class="nm">' + esc(l.name || "(unnamed)") + (isNew ? '<span class="new-badge">NEW</span>' : "") + '</span><br><span class="sym">$' + esc(l.symbol || "?") + "</span></span>" +
               '<span class="meta-line">' +
                 '<span class="pad-badge pad-' + esc(l.launchpad) + '"><i></i>' + esc(l.launchpad) + "</span>" +
                 '<span class="age" data-ts="' + l.ts + '">' + fmtAge(l.ts) + "</span>" +
@@ -3773,8 +3787,9 @@
           paceChain = p.then(function () {}, function () {});
           return p;
         }
-        function rpcBatch(calls) {
+        function rpcBatch(calls, maxRounds) {
           if (!calls.length) return Promise.resolve([]);
+          var roundCap = (maxRounds == null ? RETRY_DELAYS.length : Math.min(maxRounds, RETRY_DELAYS.length));
           var results = new Array(calls.length);
           var pending = calls.map(function (c, i) { return { call: c, idx: i }; });
           function attempt(list, round) {
@@ -3787,7 +3802,7 @@
                 return scheduleChunk(chunk.map(function (p) { return p.call; })).then(function (res) {
                   chunk.forEach(function (p, j) {
                     var r = res[j] || { result: null, error: { message: "missing response" } };
-                    if (r.error && isRateLimitError(r.error) && round < RETRY_DELAYS.length) failed.push(p);
+                    if (r.error && isRateLimitError(r.error) && round < roundCap) failed.push(p);
                     else results[p.idx] = r;
                   });
                 });
@@ -3859,6 +3874,25 @@
             var n = parseInt(hex, 16);
             return isNaN(n) ? null : n / Math.pow(10, decimals == null ? 18 : decimals);
           }
+        }
+
+        /* Best available timestamp for a block whose own lookup failed:
+           the nearest block in the same batch with a known time, else the
+           newest block time learned so far, else now. Only used to place a
+           partial token in the list — refillPartials() later swaps in the
+           real block time. */
+        function estimateBlockTs(block, tsByBlock) {
+          var best = null, bestDist = Infinity;
+          Object.keys(tsByBlock || {}).forEach(function (k) {
+            var b = Number(k), t = tsByBlock[k];
+            if (t > 0) {
+              var d = Math.abs(b - block);
+              if (d < bestDist) { bestDist = d; best = t; }
+            }
+          });
+          if (best != null) return best;
+          if (lastKnownTs.ts > 0) return lastKnownTs.ts;
+          return Math.floor(Date.now() / 1000);
         }
 
         function fetchLogs(fromBlock, toBlock) {
@@ -3949,11 +3983,14 @@
             var picked = Object.keys(byToken).map(function (k) { return byToken[k]; })
               .sort(function (a, b) { return b.block - a.block; }).slice(0, 200);
             if (!picked.length) return [];
-            /* Enrich in slices, newest first, reporting each finished slice
-               through onSlice — the list goes live with real names as soon
-               as the first slice lands instead of waiting for all ~160
-               tokens to crawl through the rate-limited RPC. */
-            var SLICE = 20;
+            /* Enrich in small slices, newest first, reporting each finished
+               slice through onSlice — the list goes live with real names
+               as soon as the first slice lands (a handful of seconds)
+               instead of waiting for all ~160 tokens to crawl through the
+               rate-limited RPC. Slice batches use a capped retry count so
+               one stuck call can never hold up the swap; the missing
+               fields are filled in later by refillPartials(). */
+            var SLICE = 8;
             var all = [];
             var chain = Promise.resolve();
             for (var s = 0; s < picked.length; s += SLICE) {
@@ -3967,13 +4004,14 @@
                     calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.decimals }, "latest"] });
                     calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.totalSupply }, "latest"] });
                   });
-                  return rpcBatch(calls).then(function (res) {
+                  return rpcBatch(calls, 2).then(function (res) {
                     var idx = 0;
                     slice.forEach(function (c) {
                       var nameRes = res[idx++], symRes = res[idx++], decRes = res[idx++], supRes = res[idx++];
                       c.name = (nameRes && !nameRes.error) ? decodeString(nameRes.result) : null;
                       c.symbol = (symRes && !symRes.error) ? decodeString(symRes.result) : null;
-                      c.decimals = (decRes && !decRes.error) ? decodeDecimals(decRes.result) : null;
+                      c.decRaw = (decRes && !decRes.error) ? decodeDecimals(decRes.result) : null;
+                      c.decimals = c.decRaw;
                       c.supply = (supRes && !supRes.error) ? decodeSupply(supRes.result, c.decimals) : null;
                       if (c.decimals == null) c.decimals = 18;
                     });
@@ -3983,31 +4021,75 @@
                     var bCalls = blocks.map(function (b) {
                       return { method: "eth_getBlockByNumber", params: [toHex(b), false] };
                     });
-                    return rpcBatch(bCalls).then(function (bRes) {
+                    return rpcBatch(bCalls, 2).then(function (bRes) {
                       var tsByBlock = {};
                       blocks.forEach(function (b, i) {
                         var r = bRes[i];
                         tsByBlock[b] = (r && !r.error && r.result && r.result.timestamp) ? hexInt(r.result.timestamp) : 0;
+                        if (tsByBlock[b] > 0 && b > lastKnownTs.block) lastKnownTs = { block: b, ts: tsByBlock[b] };
                       });
                       var launchesOut = slice.map(function (c) {
+                        /* A token whose metadata or block-time call failed
+                           still joins the list with partial data — one bad
+                           token must never hold up the swap for everyone
+                           else. The gaps are recorded in partialInfo and
+                           retried by refillPartials() until they fill in. */
+                        var ts = tsByBlock[c.block] || 0;
+                        var needTs = !ts;
+                        if (needTs) ts = estimateBlockTs(c.block, tsByBlock);
                         var readable = !!(c.name && c.symbol);
                         var supplySane = (c.supply != null && c.supply >= 1e5 && c.supply <= 1e12);
                         var known = c.launchpad !== "Independent";
                         var score = 40 + (known ? 20 : 0) + (readable ? 20 : 0) + (supplySane ? 20 : 0);
+                        var partial = (c.name == null || c.symbol == null || c.decRaw == null || c.supply == null || needTs);
+                        if (partial) {
+                          partialInfo[c.token] = {
+                            tries: 0, name: c.name, symbol: c.symbol,
+                            decimals: c.decRaw, supply: (c.decRaw == null ? null : c.supply),
+                            needTs: needTs, ts: needTs ? 0 : ts, block: c.block
+                          };
+                        }
                         return {
                           token: c.token,
                           name: c.name || c.symbol || "(unnamed)",
                           symbol: c.symbol || "?",
                           decimals: c.decimals, supply: c.supply, launchpad: c.launchpad,
-                          block: c.block, ts: tsByBlock[c.block] || 0,
+                          block: c.block, ts: ts,
                           tx: c.tx, pool_id: c.pool_id,
                           checks: { known_launchpad: known, metadata_readable: readable, supply_sane: supplySane },
-                          score: score
+                          score: score,
+                          partial: partial
                         };
-                      }).filter(function (l) { return l.ts > 0; });
+                      });
                       all = all.concat(launchesOut);
                       if (onSlice && launchesOut.length) onSlice(launchesOut);
                     });
+                  }).catch(function () {
+                    /* One bad slice must never stall the rest of the
+                       enrichment: its tokens still join the list with
+                       partial data (refillPartials() retries the missing
+                       fields) and the slice chain carries on. */
+                    var partials = slice.map(function (c) {
+                      partialInfo[c.token] = {
+                        tries: 0, name: null, symbol: null,
+                        decimals: null, supply: null,
+                        needTs: true, ts: 0, block: c.block
+                      };
+                      var known = c.launchpad !== "Independent";
+                      return {
+                        token: c.token,
+                        name: "(unnamed)",
+                        symbol: "?",
+                        decimals: 18, supply: null, launchpad: c.launchpad,
+                        block: c.block, ts: estimateBlockTs(c.block, {}),
+                        tx: c.tx, pool_id: c.pool_id,
+                        checks: { known_launchpad: known, metadata_readable: false, supply_sane: false },
+                        score: 40 + (known ? 20 : 0),
+                        partial: true
+                      };
+                    });
+                    all = all.concat(partials);
+                    if (onSlice && partials.length) onSlice(partials);
                   });
                 });
               })(s);
@@ -4018,12 +4100,79 @@
           });
         }
 
+        /* Retry the missing pieces of partial tokens (a name, symbol,
+           decimals, supply or block time that failed during enrichment)
+           a few at a time through the same paced queue, and patch the
+           rows in place once the data lands. Tokens that keep failing
+           after a few rounds are left as-is — they are the genuinely
+           unreadable contracts the "Readable" check exists to flag. */
+        var refillBusy = false;
+        function refillPartials() {
+          if (refillBusy) return;
+          var keys = Object.keys(partialInfo);
+          if (!keys.length) return;
+          var byTok = {};
+          launches.forEach(function (l) { byTok[l.token.toLowerCase()] = l; });
+          keys.forEach(function (k) { if (!byTok[k]) delete partialInfo[k]; });
+          var targets = [];
+          Object.keys(partialInfo).forEach(function (k) {
+            if (partialInfo[k].tries < 4 && targets.length < 8) {
+              targets.push({ key: k, info: partialInfo[k], launch: byTok[k] });
+            }
+          });
+          if (!targets.length) return;
+          refillBusy = true;
+          var calls = [], plan = [];
+          targets.forEach(function (t) {
+            var info = t.info, fields = [];
+            info.tries++;
+            if (info.name == null) { calls.push({ method: "eth_call", params: [{ to: t.launch.token, data: SEL.name }, "latest"] }); fields.push("name"); }
+            if (info.symbol == null) { calls.push({ method: "eth_call", params: [{ to: t.launch.token, data: SEL.symbol }, "latest"] }); fields.push("symbol"); }
+            if (info.decimals == null) { calls.push({ method: "eth_call", params: [{ to: t.launch.token, data: SEL.decimals }, "latest"] }); fields.push("decimals"); }
+            if (info.supply == null) { calls.push({ method: "eth_call", params: [{ to: t.launch.token, data: SEL.totalSupply }, "latest"] }); fields.push("supply"); }
+            if (info.needTs) { calls.push({ method: "eth_getBlockByNumber", params: [toHex(info.block), false] }); fields.push("ts"); }
+            plan.push({ t: t, fields: fields });
+          });
+          if (!calls.length) { refillBusy = false; return; }
+          rpcBatch(calls).then(function (res) {
+            var idx = 0, changed = false;
+            plan.forEach(function (p) {
+              var info = p.t.info, l = p.t.launch;
+              p.fields.forEach(function (f) {
+                var r = res[idx++];
+                if (!r || r.error) return;
+                if (f === "name") { var v = decodeString(r.result); if (v != null) info.name = v; }
+                else if (f === "symbol") { var v2 = decodeString(r.result); if (v2 != null) info.symbol = v2; }
+                else if (f === "decimals") { var v3 = decodeDecimals(r.result); if (v3 != null) info.decimals = v3; }
+                else if (f === "supply") { var v4 = decodeSupply(r.result, info.decimals != null ? info.decimals : l.decimals); if (v4 != null) info.supply = v4; }
+                else if (f === "ts") { if (r.result && r.result.timestamp) { info.ts = hexInt(r.result.timestamp); info.needTs = false; } }
+              });
+              if (info.name != null) l.name = info.name;
+              if (info.symbol != null) l.symbol = info.symbol;
+              if (info.decimals != null) l.decimals = info.decimals;
+              if (info.supply != null) l.supply = info.supply;
+              if (info.ts) l.ts = info.ts;
+              var readable = !!(info.name && info.symbol);
+              var supplySane = (info.supply != null && info.supply >= 1e5 && info.supply <= 1e12);
+              var known = l.launchpad !== "Independent";
+              l.checks = { known_launchpad: known, metadata_readable: readable, supply_sane: supplySane };
+              l.score = 40 + (known ? 20 : 0) + (readable ? 20 : 0) + (supplySane ? 20 : 0);
+              changed = true;
+              var complete = (info.name != null && info.symbol != null && info.decimals != null && info.supply != null && !info.needTs);
+              if (complete) { l.partial = false; delete partialInfo[p.t.key]; }
+              else if (info.tries >= 4) { delete partialInfo[p.t.key]; }
+            });
+            if (changed) { renderStatsAndChips(); render(); }
+          }).catch(function () { /* partial data stays until the next round */ })
+          .then(function () { refillBusy = false; });
+        }
+
         function fmtUpdatedAgo() {
-          if (!lastLiveAt) return "updated just now";
+          if (!lastLiveAt) return "Updated just now";
           var secs = Math.floor((Date.now() - lastLiveAt) / 1000);
-          if (secs < 10) return "updated just now";
-          if (secs < 60) return "updated " + secs + "s ago";
-          return "updated " + Math.floor(secs / 60) + "m ago";
+          if (secs < 10) return "Updated just now";
+          if (secs < 60) return "Updated " + secs + "s ago";
+          return "Updated " + Math.floor(secs / 60) + "m ago";
         }
         function setLiveUI() {
           pillEl.classList.add("is-live");
@@ -4043,22 +4192,34 @@
         }
         function setOfflineUI() {
           if (isLive) return;
+          liveFailed = true;
           pillEl.classList.add("is-offline");
           pillEl.classList.remove("is-live");
           liveStatusEl.textContent = "Snapshot — live unavailable";
+          if (liveMetaEl) liveMetaEl.textContent = "Live unavailable — retrying";
         }
-        function mergeLive(fresh, head) {
+        function mergeLive(fresh, head, markNew) {
+          if (markNew) {
+            var existing = {};
+            launches.forEach(function (l) { existing[l.token.toLowerCase()] = true; });
+            var nowMs = Date.now();
+            fresh.forEach(function (l) {
+              var k = l.token.toLowerCase();
+              if (!existing[k]) newMarks[k] = nowMs;
+            });
+          }
           var byToken = {};
           launches.forEach(function (l) { byToken[l.token.toLowerCase()] = l; });
           fresh.forEach(function (l) { byToken[l.token.toLowerCase()] = l; });
           launches = Object.keys(byToken).map(function (k) { return byToken[k]; })
             .sort(function (a, b) { return (b.block - a.block) || (b.ts - a.ts); })
             .slice(0, 200);
-          liveHead = head;
-          lastScanned = head;
+          if (head != null && head > liveHead) liveHead = head;
           lastLiveAt = Date.now();
           if (launches.length) genAt = Math.max(genAt, launches[0].ts || 0);
           isLive = true;
+          liveFailed = false;
+          liveStale = false;
           setLiveUI();
           renderStatsAndChips();
           render();
@@ -4067,78 +4228,179 @@
         function connectLive() {
           return rpcSingle("eth_blockNumber", []).then(function (headHex) {
             var head = hexInt(headHex);
-            var from = Math.max(0, head - 18000);
-            return fetchLogs(from, head).then(function (logs) {
+            /* Fast first paint: only the newest FAST_BLOCKS blocks, so
+               the freshest launches are enriched and swapped into the top
+               of the list within seconds. The rest of the window
+               backfills behind them, newest slice first. */
+            var fastFrom = Math.max(0, head - FAST_BLOCKS);
+            return fetchLogs(fastFrom, head).then(function (logs) {
               return { head: head, logs: logs };
             }).catch(function () {
-              var halvedFrom = Math.max(0, head - 9000);
+              var halvedFrom = Math.max(0, head - Math.floor(FAST_BLOCKS / 2));
               return fetchLogs(halvedFrom, head).then(function (logs) {
                 return { head: head, logs: logs };
               });
             });
           }).then(function (r) {
-            var delivered = false;
+            /* Polls continue from the head from here on — they never
+               re-fetch anything the fast pass or the backfill covers. */
+            lastScanned = r.head;
+            liveHead = r.head;
             return enrichLogs(r.logs, function (slice) {
-              delivered = true;
-              mergeLive(slice, r.head);
-              startPolling();
+              mergeLive(slice, r.head, true);
+            }).then(function (fresh) {
+              if (!fresh.length && !isLive) {
+                /* No launches in the fast window — still go live so the
+                   page shows LIVE and polling takes over. */
+                isLive = true;
+                liveFailed = false;
+                lastLiveAt = Date.now();
+                setLiveUI();
+                renderStatsAndChips();
+                render();
+              }
+            }, function () {
+              /* The chain answered but enrichment hiccuped — go live
+                 anyway instead of dropping back to the snapshot: the
+                 polls, the backfill and the periodic rescan below will
+                 fill in anything the fast pass missed. */
+              isLive = true;
+              liveFailed = false;
+              lastLiveAt = Date.now();
+              setLiveUI();
+              renderStatsAndChips();
+              render();
             }).then(function () {
-              if (!delivered) throw new Error("Live scan returned no launches");
+              startTimers();
+              backfillWindow(r.head);
             });
           }).catch(function () {
             setOfflineUI();
             if (retryTimer) clearTimeout(retryTimer);
-            retryTimer = setTimeout(connectLive, 60000);
+            retryTimer = setTimeout(connectLive, 30000);
           });
         }
 
+        function backfillWindow(head) {
+          var floor = Math.max(0, head - FULL_WINDOW);
+          var chain = Promise.resolve();
+          for (var end = head - FAST_BLOCKS; end > floor; end -= BACKFILL_SLICE) {
+            (function (e) {
+              var f = Math.max(floor, e - BACKFILL_SLICE + 1);
+              chain = chain.then(function () {
+                return fetchLogs(f, e).then(function (logs) {
+                  if (!logs.length) return null;
+                  return enrichLogs(logs, function (slice) { mergeLive(slice, null, false); });
+                }).catch(function () { /* missed slice — the periodic full rescan covers it */ });
+              });
+            })(end);
+          }
+          return chain;
+        }
+
+        var pollBusy = false;
         function pollOnce() {
-          if (!isLive) return;
+          if (!isLive || pollBusy) return;
+          pollBusy = true;
           rpcSingle("eth_blockNumber", []).then(function (headHex) {
             var head = hexInt(headHex);
+            liveStale = false;
+            if (head > liveHead) { liveHead = head; blockEl.textContent = fmtNum(head); }
             if (head <= lastScanned) {
-              liveHead = head;
-              blockEl.textContent = fmtNum(head);
+              /* Chain checked, nothing new — the list is current. */
+              lastLiveAt = Date.now();
               refreshAges();
-              var lu = document.getElementById("liveUpdated");
-              if (lu) lu.textContent = fmtUpdatedAgo();
-              return;
+              return null;
             }
+            /* Incremental only: Initialize logs for blocks after the
+               last scanned block, both PoolManagers. The whole window is
+               never re-scanned on a tick. */
             var from = lastScanned + 1;
-            fetchLogs(from, head).then(function (logs) {
-              lastScanned = head;
-              liveHead = head;
-              blockEl.textContent = fmtNum(head);
-              if (!logs.length) { refreshAges(); return; }
-              enrichLogs(logs).then(function (fresh) {
-                if (fresh.length) {
-                  var byToken = {};
-                  launches.forEach(function (l) { byToken[l.token.toLowerCase()] = l; });
-                  fresh.forEach(function (l) { byToken[l.token.toLowerCase()] = l; });
-                  launches = Object.keys(byToken).map(function (k) { return byToken[k]; })
-                    .sort(function (a, b) { return (b.block - a.block) || (b.ts - a.ts); })
-                    .slice(0, 200);
-                  lastLiveAt = Date.now();
-                  genAt = Math.max(genAt, launches[0].ts || 0);
-                  setLiveUI();
-                  renderStatsAndChips();
-                  render();
-                } else { refreshAges(); }
-              }).catch(function () { /* keep current live list */ });
-            }).catch(function () { /* keep lastScanned for next poll */ });
-          }).catch(function () { /* transient RPC failure — keep live list */ });
+            return fetchLogs(from, head).then(function (logs) {
+              if (!logs.length) {
+                lastScanned = head;
+                lastLiveAt = Date.now();
+                return null;
+              }
+              return enrichLogs(logs).then(function (fresh) {
+                /* Advance the watermark only once the new tokens are in
+                   hand, so a failed enrich is retried on the next tick
+                   instead of being skipped forever. */
+                lastScanned = head;
+                if (fresh.length) mergeLive(fresh, head, true);
+                else lastLiveAt = Date.now();
+              });
+            });
+          }).catch(function () {
+            /* Transient RPC failure — keep the live list and the
+               watermark, but say so next to the LIVE pill until the
+               next poll lands. */
+            liveStale = true;
+          })
+          .then(function () {
+            pollBusy = false;
+            refillPartials();
+          });
         }
-        function startPolling() {
-          if (pollStarted) return;
-          pollStarted = true;
-          setInterval(pollOnce, 20000);
-          setInterval(function () {
-            if (!isLive) return;
-            var lu = document.getElementById("liveUpdated");
-            if (lu) lu.textContent = fmtUpdatedAgo();
-            refreshAges();
-          }, 5000);
+        function schedulePoll() {
+          nextPollAt = Date.now() + POLL_MS;
+          setTimeout(function () {
+            pollOnce();
+            schedulePoll();
+          }, POLL_MS);
         }
+        /* Safety net: a full-window rescan every ~3 minutes catches
+           anything the incremental polls missed, reusing the same paced
+           queue and backoff. */
+        var rescanBusy = false;
+        function fullRescan() {
+          if (!isLive || rescanBusy) return;
+          rescanBusy = true;
+          rpcSingle("eth_blockNumber", []).then(function (headHex) {
+            var head = hexInt(headHex);
+            var from = Math.max(0, head - FULL_WINDOW);
+            return fetchLogs(from, head).catch(function () {
+              return fetchLogs(Math.max(0, head - Math.floor(FULL_WINDOW / 2)), head);
+            }).then(function (logs) {
+              return enrichLogs(logs, function (slice) { mergeLive(slice, head, false); })
+                .then(function () { lastScanned = Math.max(lastScanned, head); });
+            });
+          }).catch(function () { /* keep current list */ })
+          .then(function () { rescanBusy = false; });
+        }
+        function startTimers() {
+          if (timersStarted) return;
+          timersStarted = true;
+          schedulePoll();
+          setInterval(fullRescan, RESCAN_MS);
+        }
+        /* One-second heartbeat for the live-status readout next to the
+           LIVE pill: how long since the list last updated, and the
+           countdown to the next 15-second check. Also refreshes row ages
+           and fades out expired NEW highlights. */
+        var tickCount = 0;
+        function tickStatus() {
+          tickCount++;
+          var lu = document.getElementById("liveUpdated");
+          if (lu && isLive) lu.textContent = fmtUpdatedAgo();
+          if (liveMetaEl) {
+            if (isLive && liveStale) {
+              liveMetaEl.textContent = "Connection lost — retrying";
+            } else if (isLive) {
+              var cd = nextPollAt ? Math.max(0, Math.ceil((nextPollAt - Date.now()) / 1000)) : Math.round(POLL_MS / 1000);
+              liveMetaEl.textContent = fmtUpdatedAgo() + " · next in " + cd + "s";
+            } else if (liveFailed) {
+              liveMetaEl.textContent = "Live unavailable — retrying";
+            }
+          }
+          if (tickCount % 5 === 0) refreshAges();
+          var nowMs = Date.now(), expired = false;
+          Object.keys(newMarks).forEach(function (k) {
+            if (nowMs - newMarks[k] > NEW_MS) { delete newMarks[k]; expired = true; }
+          });
+          if (expired && !listEl.querySelector(".row.open")) render();
+        }
+        setInterval(tickStatus, 1000);
 
         /* ---------- MATRIX token CA copy ---------- */
         var caCopyBtn = document.getElementById("matrixCaCopy");
