@@ -149,14 +149,16 @@
       .token-kicker { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 2px; }
       .token-line { margin: 0; font-size: 1.06rem; font-weight: 700; line-height: 1.35; }
       .token-line b { color: var(--teal); }
-      .token-ca { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: none; }
+      .token-ca { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: 1 1 320px; min-width: 0; justify-content: flex-end; }
       .ca-pill {
-        font-family: var(--mono); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em;
-        color: var(--muted); border: 1.5px dashed var(--line); border-radius: 999px;
-        padding: 8px 16px; background: var(--bg-2); white-space: nowrap;
+        font-family: var(--mono); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em;
+        color: #ffffff; border: 1.5px solid var(--teal); border-radius: 999px;
+        padding: 8px 16px; background: var(--bg-2); min-width: 0;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       }
-      .ca-copy { border: 1px solid var(--line); background: var(--panel); color: var(--faint); border-radius: 9px; padding: 7px 14px; font-size: 0.82rem; font-weight: 700; min-height: 2.25rem; }
-      .ca-copy:disabled { opacity: 0.45; cursor: not-allowed; }
+      .ca-copy { border: 1px solid var(--teal); background: var(--panel); color: var(--teal); border-radius: 9px; padding: 7px 14px; font-size: 0.82rem; font-weight: 700; min-height: 2.25rem; cursor: pointer; flex: none; }
+      .ca-copy:hover { background: var(--teal-deep); }
+      .ca-copy.done { background: var(--teal); color: var(--teal-ink); }
       @media (max-width: 680px) {
         .token-banner { gap: 12px; padding: 14px 16px; margin-top: 16px; }
         .token-mark { width: 38px; height: 38px; }
@@ -314,11 +316,11 @@
         <svg class="token-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#0a1220" stroke="#2ee6a8" stroke-width="1.5"/><circle cx="19.7" cy="11" r="2.4" fill="#2ee6a8" opacity="0.18"/><circle cx="28.3" cy="11" r="2.4" fill="#2ee6a8" opacity="0.18"/><circle cx="19.7" cy="28.3" r="2.4" fill="#2ee6a8" opacity="0.18"/><circle cx="28.3" cy="28.3" r="2.4" fill="#2ee6a8" opacity="0.18"/><circle cx="19.7" cy="37" r="2.4" fill="#2ee6a8" opacity="0.18"/><circle cx="28.3" cy="37" r="2.4" fill="#2ee6a8" opacity="0.18"/><circle cx="11" cy="11" r="3.1" fill="#2ee6a8"/><circle cx="11" cy="19.7" r="3.1" fill="#2ee6a8"/><circle cx="11" cy="28.3" r="3.1" fill="#2ee6a8"/><circle cx="11" cy="37" r="3.1" fill="#2ee6a8"/><circle cx="19.7" cy="19.7" r="3.1" fill="#2ee6a8"/><circle cx="28.3" cy="19.7" r="3.1" fill="#2ee6a8"/><circle cx="37" cy="11" r="3.1" fill="#2ee6a8"/><circle cx="37" cy="19.7" r="3.1" fill="#2ee6a8"/><circle cx="37" cy="28.3" r="3.1" fill="#2ee6a8"/><circle cx="37" cy="37" r="6.6" fill="#2ee6a8" opacity="0.22"/><circle cx="37" cy="37" r="4.3" fill="#8fffe0"/></svg>
         <div class="token-text">
           <div class="token-kicker">Official token</div>
-          <p class="token-line">The <b>MATRIX</b> token is launching soon on Elysium</p>
+          <p class="token-line">The <b>MATRIX</b> token is LIVE on Elysium</p>
         </div>
         <div class="token-ca">
-          <span class="ca-pill" id="matrixCa">CA: SOON</span>
-          <button type="button" class="ca-copy" id="matrixCaCopy" disabled aria-disabled="true" title="Contract address coming soon">Copy</button>
+          <span class="ca-pill" id="matrixCa" title="0x579cbeb10eec7f2380f9e9e6bfa0e6033a5d9da7">0x579cbeb10eec7f2380f9e9e6bfa0e6033a5d9da7</span>
+          <button type="button" class="ca-copy" id="matrixCaCopy" title="Copy contract address">Copy</button>
         </div>
       </div>
       <div class="intro">
@@ -4106,6 +4108,22 @@
             if (lu) lu.textContent = fmtUpdatedAgo();
             refreshAges();
           }, 5000);
+        }
+
+        /* ---------- MATRIX token CA copy ---------- */
+        var caCopyBtn = document.getElementById("matrixCaCopy");
+        if (caCopyBtn) {
+          caCopyBtn.addEventListener("click", function () {
+            var addr = "0x579cbeb10eec7f2380f9e9e6bfa0e6033a5d9da7";
+            function done() {
+              caCopyBtn.textContent = "Copied";
+              caCopyBtn.classList.add("done");
+              setTimeout(function () { caCopyBtn.textContent = "Copy"; caCopyBtn.classList.remove("done"); }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(addr).then(done, done);
+            } else { done(); }
+          });
         }
 
         renderStatsAndChips();
