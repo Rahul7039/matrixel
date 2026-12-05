@@ -166,6 +166,31 @@
         .token-ca { margin-left: 0; }
       }
 
+      /* ---------- ZYLOS promo strip ---------- */
+      .zylos-strip {
+        margin-top: 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--teal);
+        border-radius: 10px; padding: 9px 16px; font-size: 0.88rem;
+      }
+      .zylos-strip .z-tag {
+        flex: none; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--teal-ink); background: var(--teal); border-radius: 999px; padding: 3px 9px;
+      }
+      .zylos-strip .z-text { flex: 1 1 260px; min-width: 0; color: var(--muted); line-height: 1.4; }
+      .zylos-strip .z-text b { color: var(--ink); }
+      .zylos-strip .z-text .z-name { color: var(--teal); font-weight: 800; letter-spacing: 0.04em; }
+      .zylos-open {
+        flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+        border: 1px solid var(--teal); background: var(--bg-2); color: var(--teal);
+        border-radius: 9px; padding: 7px 14px; font-size: 0.84rem; font-weight: 800;
+        text-decoration: none; white-space: nowrap; min-height: 2.25rem;
+      }
+      .zylos-open:hover { background: var(--teal-deep); }
+      @media (max-width: 680px) {
+        .zylos-strip { gap: 9px; padding: 9px 12px; }
+        .zylos-open { margin-left: 0; }
+      }
+
       /* ---------- Scanner controls ---------- */
       .controls {
         background: var(--panel); border: 1px solid var(--line-soft); border-radius: 16px; padding: 16px; display: grid; gap: 14px;
@@ -322,6 +347,11 @@
           <span class="ca-pill" id="matrixCa" title="0x579cbeb10eec7f2380f9e9e6bfa0e6033a5d9da7">0x579cbeb10eec7f2380f9e9e6bfa0e6033a5d9da7</span>
           <button type="button" class="ca-copy" id="matrixCaCopy" title="Copy contract address">Copy</button>
         </div>
+      </div>
+      <div class="zylos-strip" role="note" aria-label="ZYLOS — Elysium Token Checker">
+        <span class="z-tag">New</span>
+        <span class="z-text"><span class="z-name">ZYLOS</span> · <b>Elysium Token Checker</b>: paste any contract address, get a full on-chain report &amp; score</span>
+        <a class="zylos-open" href="https://zylos-checker.netlify.app" target="_blank" rel="noopener noreferrer">Open ZYLOS →</a>
       </div>
       <div class="intro">
         <h1>Every new Elysium launch, <span class="hl">checked on-chain.</span></h1>
