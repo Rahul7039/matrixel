@@ -1,0 +1,4027 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2710%27%20fill%3D%27%230A1220%27%2F%3E%3Ccircle%20cx%3D%2719.7%27%20cy%3D%2711%27%20r%3D%272.4%27%20fill%3D%27%232EE6A8%27%20opacity%3D%27.18%27%2F%3E%3Ccircle%20cx%3D%2728.3%27%20cy%3D%2711%27%20r%3D%272.4%27%20fill%3D%27%232EE6A8%27%20opacity%3D%27.18%27%2F%3E%3Ccircle%20cx%3D%2719.7%27%20cy%3D%2728.3%27%20r%3D%272.4%27%20fill%3D%27%232EE6A8%27%20opacity%3D%27.18%27%2F%3E%3Ccircle%20cx%3D%2728.3%27%20cy%3D%2728.3%27%20r%3D%272.4%27%20fill%3D%27%232EE6A8%27%20opacity%3D%27.18%27%2F%3E%3Ccircle%20cx%3D%2719.7%27%20cy%3D%2737%27%20r%3D%272.4%27%20fill%3D%27%232EE6A8%27%20opacity%3D%27.18%27%2F%3E%3Ccircle%20cx%3D%2728.3%27%20cy%3D%2737%27%20r%3D%272.4%27%20fill%3D%27%232EE6A8%27%20opacity%3D%27.18%27%2F%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2711%27%20r%3D%273.1%27%20fill%3D%27%232EE6A8%27%2F%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2719.7%27%20r%3D%273.1%27%20fill%3D%27%232EE6A8%27%2F%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2728.3%27%20r%3D%273.1%27%20fill%3D%27%232EE6A8%27%2F%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2737%27%20r%3D%273.1%27%20fill%3D%27%232EE6A8%27%2F%3E%3Ccircle%20cx%3D%2719.7%27%20cy%3D%2719.7%27%20r%3D%273.1%27%20fill%3D%27%232EE6A8%27%2F%3E%3Ccircle%20cx%3D%2728.3%27%20cy%3D%2719.7%27%20r%3D%273.1%27%20fill%3D%27%232EE6A8%27%2F%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%2711%27%20r%3D%273.1%27%20fill%3D%27%232EE6A8%27%2F%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%2719.7%27%20r%3D%273.1%27%20fill%3D%27%232EE6A8%27%2F%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%2728.3%27%20r%3D%273.1%27%20fill%3D%27%232EE6A8%27%2F%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%2737%27%20r%3D%276.5%27%20fill%3D%27%232EE6A8%27%20opacity%3D%27.28%27%2F%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%2737%27%20r%3D%274.2%27%20fill%3D%27%238FFFE0%27%2F%3E%3C%2Fsvg%3E" />
+    <title>MATRIX — Elysium Token Scanner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #060b14;
+        --bg-2: #0a1220;
+        --panel: #0c1524;
+        --panel-2: #101c31;
+        --line: #1c2c47;
+        --line-soft: #152238;
+        --ink: #e9f2f4;
+        --muted: #93a7bd;
+        --faint: #5f748e;
+        --teal: #2ee6a8;
+        --teal-deep: #0e3d2e;
+        --teal-ink: #06231a;
+        --amber: #ffb454;
+        --red: #ff7070;
+        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 480px at 85% -120px, rgba(46, 230, 168, 0.07), transparent 60%),
+          radial-gradient(700px 420px at -10% 240px, rgba(38, 92, 180, 0.10), transparent 60%),
+          var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input, select { font-family: inherit; }
+      button, [role="button"], input:not([type="checkbox"]) { min-height: 2.25rem; }
+      a { color: var(--teal); }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(6, 11, 20, 0.88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .topbar::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+        background: linear-gradient(90deg, transparent 0%, rgba(46,230,168,.15) 18%, var(--teal) 50%, rgba(46,230,168,.15) 82%, transparent 100%);
+        opacity: .8; pointer-events: none;
+      }
+      .topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
+      .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .brand-mark { flex: none; width: 42px; height: 42px; }
+      .brand-name { font-weight: 800; font-size: 1.08rem; letter-spacing: 0.18em; line-height: 1.15; white-space: nowrap; text-transform: uppercase; }
+      .brand-name .brand-x { color: var(--teal); }
+      .brand-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.2; }
+      .chain-pill {
+        display: inline-flex; align-items: center; gap: 8px; flex: none;
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 7px 14px; font-size: 0.82rem; font-weight: 600; color: var(--ink);
+        background: var(--panel);
+      }
+      .chain-pill .mono { font-family: var(--mono); font-weight: 500; color: var(--teal); }
+      .chain-pill.is-live { border-color: var(--teal-deep); }
+      .chain-pill.is-live #liveStatus { color: var(--teal); font-weight: 800; letter-spacing: 0.05em; }
+      .chain-pill.is-offline { border-color: #4a3a1e; }
+      .chain-pill.is-offline .dot { background: var(--amber); animation: none; box-shadow: none; }
+      .chain-pill.is-offline #liveStatus { color: var(--amber); }
+      .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); flex: none; animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(46,230,168,.45); } 55% { box-shadow: 0 0 0 7px rgba(46,230,168,0); } }
+      @media (max-width: 680px) {
+        .topbar-in { flex-wrap: wrap; row-gap: 10px; }
+        .brand { flex: 1 1 100%; }
+        .brand-name { white-space: normal; }
+        .chain-pill { font-size: 0.78rem; padding: 6px 12px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .dot { animation: none; } html { scroll-behavior: auto; } .detail, .detail > .d-grid, .chev { transition: none; } }
+
+      /* ---------- Intro ---------- */
+      .intro { padding: 44px 0 8px; }
+      .intro h1 { margin: 0 0 12px; font-size: clamp(1.7rem, 4.6vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; max-width: 20ch; }
+      .intro h1 .hl { color: var(--teal); }
+      .intro p.lede { margin: 0; max-width: 62ch; color: var(--muted); font-size: 1.02rem; }
+      .snapshot-line {
+        margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+        border: 1px solid var(--line); background: var(--panel);
+        border-radius: 12px; padding: 12px 16px; font-size: 0.88rem;
+      }
+      .snapshot-line .tag { font-weight: 800; color: var(--teal); letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.72rem; }
+      .snapshot-line .mono { font-family: var(--mono); font-size: 0.84rem; color: var(--ink); }
+      .snapshot-line .sep { color: var(--faint); }
+
+      /* ---------- Stat strip ---------- */
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 26px 0 8px; }
+      .stat { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px; padding: 18px; }
+      .stat .num { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+      .stat .num.teal { color: var(--teal); }
+      .stat .num.amber { color: var(--amber); }
+      .stat .lbl { margin-top: 8px; font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+      .stat .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+      @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 38px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+      .sec-head h2 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.015em; }
+      .sec-head .rule { flex: 1; height: 1px; background: var(--line-soft); }
+      .sec-note { color: var(--muted); font-size: 0.94rem; max-width: 68ch; margin: 0 0 18px; }
+
+      /* ---------- How it works ---------- */
+      .checks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      @media (max-width: 860px) { .checks-grid { grid-template-columns: 1fr; } }
+      .check-card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px; padding: 20px; }
+      .check-card .step { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .check-ico { width: 40px; height: 40px; border-radius: 10px; background: var(--teal-deep); display: grid; place-items: center; }
+      .check-ico svg { width: 21px; height: 21px; stroke: var(--teal); }
+      .pts { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; color: var(--teal); border: 1px solid var(--teal-deep); border-radius: 999px; padding: 3px 10px; }
+      .check-card h3 { margin: 0 0 6px; font-size: 1.02rem; font-weight: 800; }
+      .check-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+      .formula {
+        margin-top: 14px; border: 1px dashed var(--line); border-radius: 14px;
+        padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
+        background: var(--bg-2);
+      }
+      .formula .eq { font-family: var(--mono); font-size: 0.95rem; color: var(--ink); }
+      .formula .eq b { color: var(--teal); }
+      .formula p { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1; min-width: 240px; }
+
+      /* ---------- MATRIX token banner ---------- */
+      .token-banner {
+        margin-top: 22px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+        background: linear-gradient(135deg, rgba(46,230,168,.12), rgba(46,230,168,.03) 55%), var(--panel-2);
+        border: 1px solid var(--teal); border-radius: 16px; padding: 16px 20px;
+        box-shadow: 0 0 0 1px rgba(46,230,168,.22), 0 10px 34px rgba(46,230,168,.13), 0 14px 30px rgba(2,6,12,.45);
+      }
+      .token-mark { width: 46px; height: 46px; flex: none; }
+      .token-text { flex: 1 1 220px; min-width: 0; }
+      .token-kicker { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 2px; }
+      .token-line { margin: 0; font-size: 1.06rem; font-weight: 700; line-height: 1.35; }
+      .token-line b { color: var(--teal); }
+      .token-ca { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: none; }
+      .ca-pill {
+        font-family: var(--mono); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em;
+        color: var(--muted); border: 1.5px dashed var(--line); border-radius: 999px;
+        padding: 8px 16px; background: var(--bg-2); white-space: nowrap;
+      }
+      .ca-copy { border: 1px solid var(--line); background: var(--panel); color: var(--faint); border-radius: 9px; padding: 7px 14px; font-size: 0.82rem; font-weight: 700; min-height: 2.25rem; }
+      .ca-copy:disabled { opacity: 0.45; cursor: not-allowed; }
+      @media (max-width: 680px) {
+        .token-banner { gap: 12px; padding: 14px 16px; margin-top: 16px; }
+        .token-mark { width: 38px; height: 38px; }
+        .token-line { font-size: 0.98rem; }
+        .token-ca { margin-left: 0; }
+      }
+
+      /* ---------- Scanner controls ---------- */
+      .controls {
+        background: var(--panel); border: 1px solid var(--line-soft); border-radius: 16px; padding: 16px; display: grid; gap: 14px;
+        position: sticky; top: 74px; z-index: 30;
+        box-shadow: 0 14px 34px rgba(2, 6, 12, 0.45);
+      }
+      @media (max-width: 680px) { .controls { top: 116px; } }
+      .controls-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .search { flex: 1 1 240px; position: relative; }
+      .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; stroke: var(--faint); pointer-events: none; }
+      .search input {
+        width: 100%; background: var(--bg-2); border: 1px solid var(--line); color: var(--ink);
+        border-radius: 10px; padding: 10px 12px 10px 38px; font-size: 0.95rem; outline: none;
+      }
+      .search input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(46,230,168,.15); }
+      .search input::placeholder { color: var(--faint); }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        border: 1px solid var(--line); background: var(--bg-2); color: var(--muted);
+        border-radius: 999px; padding: 8px 14px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      }
+      .chip .n { font-family: var(--mono); font-weight: 500; font-size: 0.78rem; opacity: 0.75; margin-left: 5px; }
+      .chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--teal-ink); }
+      .chip:hover { border-color: var(--teal); }
+      .slider-box { display: flex; align-items: center; gap: 12px; flex: 1 1 220px; }
+      .slider-box label { font-size: 0.86rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+      .slider-box output { font-family: var(--mono); font-weight: 700; color: var(--teal); min-width: 3ch; text-align: right; }
+      input[type="range"] { flex: 1; accent-color: var(--teal); height: 36px; cursor: pointer; }
+      .toggle { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; cursor: pointer; color: var(--ink); font-size: 0.9rem; font-weight: 700; padding: 6px 2px; }
+      .toggle .track { width: 46px; height: 26px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); position: relative; flex: none; transition: background .15s ease; }
+      .toggle .knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: left .15s ease, background .15s ease; }
+      .toggle[aria-pressed="true"] .track { background: var(--teal-deep); border-color: var(--teal); }
+      .toggle[aria-pressed="true"] .knob { left: 22px; background: var(--teal); }
+      .count-line { font-size: 0.88rem; color: var(--muted); margin: 16px 2px 10px; font-variant-numeric: tabular-nums; }
+      .list, .row-main, .snapshot-line, .stats { font-variant-numeric: tabular-nums; }
+      .count-line b { color: var(--ink); }
+
+      /* ---------- Launch rows ---------- */
+      .list { display: grid; gap: 10px; }
+      .row { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; }
+      .row:hover { border-color: var(--line); }
+      .row.open { border-color: var(--teal-deep); }
+      .row-main {
+        width: 100%; background: none; border: 0; color: inherit; text-align: left; cursor: pointer;
+        display: grid; align-items: center; gap: 8px 16px; padding: 14px 18px;
+        grid-template-columns: minmax(160px, 1.5fr) 120px 74px 124px minmax(180px, 1.2fr) 54px 18px;
+      }
+      .ident { min-width: 0; }
+      .ident .nm { font-weight: 800; font-size: 1rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .ident .sym { font-family: var(--mono); font-size: 0.78rem; color: var(--teal); font-weight: 700; letter-spacing: 0.03em; }
+      .pad-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800; border-radius: 999px; padding: 4px 10px; border: 1px solid var(--line); color: var(--ink); background: var(--bg-2); white-space: nowrap; }
+      .pad-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); flex: none; }
+      .pad-Montra i { background: #4cc3ff; } .pad-Eleos i { background: #c792ff; }
+      .pad-Ascend i { background: #ffd166; } .pad-Independent i { background: #8fa3b8; }
+      .age, .supply { font-size: 0.88rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .supply { font-family: var(--mono); font-size: 0.84rem; }
+      .mini-checks { display: flex; gap: 6px; flex-wrap: wrap; }
+      .mc { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; border-radius: 999px; padding: 3px 9px; border: 1px solid; white-space: nowrap; }
+      .mc svg { width: 11px; height: 11px; flex: none; }
+      .mc.pass { color: var(--teal); border-color: var(--teal-deep); background: rgba(46,230,168,.06); }
+      .mc.fail { color: var(--red); border-color: #4a2323; background: rgba(255,112,112,.06); }
+      .ring { position: relative; width: 52px; height: 52px; justify-self: end; }
+      .ring svg { transform: rotate(-90deg); display: block; }
+      .ring .val { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+      .chev { width: 16px; height: 16px; stroke: var(--faint); transition: transform .18s ease; justify-self: end; }
+      .row.open .chev { transform: rotate(180deg); }
+      .col-h { display: none; }
+
+      .detail {
+        display: grid; grid-template-rows: 0fr; opacity: 0;
+        background: var(--bg-2); border-top: 1px solid transparent;
+        transition: grid-template-rows .38s cubic-bezier(.4, 0, .2, 1), opacity .3s ease, border-color .3s ease;
+      }
+      .detail > .d-grid { overflow: hidden; min-height: 0; padding: 0 18px; transition: padding .38s cubic-bezier(.4, 0, .2, 1); }
+      .row.open .detail { grid-template-rows: 1fr; opacity: 1; border-top-color: var(--line-soft); }
+      .row.open .detail > .d-grid { padding: 16px 18px 18px; }
+      .d-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; }
+      @media (max-width: 640px) { .d-grid { grid-template-columns: 1fr; } }
+      .d-item .k { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
+      .d-item .v { font-size: 0.92rem; }
+      .d-item .v.mono { font-family: var(--mono); font-size: 0.8rem; word-break: break-all; }
+      .addr-row { display: flex; align-items: flex-start; gap: 8px; }
+      .addr-row .v { flex: 1; }
+      .copy-btn { flex: none; border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 8px; padding: 5px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer; min-height: 2rem; }
+      .copy-btn:hover { color: var(--teal); border-color: var(--teal); }
+      .copy-btn.done { color: var(--teal); border-color: var(--teal); }
+      .ext-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; text-decoration: none; padding: 4px 0; }
+      .ext-link:hover { text-decoration: underline; }
+      .ext-link svg { width: 13px; height: 13px; stroke: currentColor; }
+
+      @media (max-width: 900px) {
+        .row-main { grid-template-columns: 1fr 54px 18px; grid-template-areas: "ident ring chev" "meta meta meta" "checks checks checks"; row-gap: 10px; }
+        .ident { grid-area: ident; } .ring { grid-area: ring; } .chev { grid-area: chev; }
+        .meta-line { grid-area: meta; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+        .mini-checks { grid-area: checks; }
+      }
+      @media (min-width: 901px) { .meta-line { display: contents; } }
+
+      .empty { border: 1px dashed var(--line); border-radius: 14px; padding: 34px 20px; text-align: center; color: var(--muted); }
+      .empty b { color: var(--ink); display: block; font-size: 1rem; margin-bottom: 4px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 52px; border-top: 1px solid var(--line-soft); padding: 26px 0 40px; }
+      .foot-grid { display: flex; flex-wrap: wrap; gap: 14px 34px; justify-content: space-between; align-items: flex-start; }
+      footer p { margin: 0; color: var(--muted); font-size: 0.88rem; max-width: 62ch; }
+      footer .mono { font-family: var(--mono); font-size: 0.8rem; color: var(--faint); }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="46" height="46" rx="11" fill="#0a1220" stroke="#1c2c47" stroke-width="1.5"/>
+            <!-- Unlit grid dots -->
+            <circle cx="19.7" cy="11" r="2.4" fill="#2ee6a8" opacity="0.18"/>
+            <circle cx="28.3" cy="11" r="2.4" fill="#2ee6a8" opacity="0.18"/>
+            <circle cx="19.7" cy="28.3" r="2.4" fill="#2ee6a8" opacity="0.18"/>
+            <circle cx="28.3" cy="28.3" r="2.4" fill="#2ee6a8" opacity="0.18"/>
+            <circle cx="19.7" cy="37" r="2.4" fill="#2ee6a8" opacity="0.18"/>
+            <circle cx="28.3" cy="37" r="2.4" fill="#2ee6a8" opacity="0.18"/>
+            <!-- Lit dots tracing the M -->
+            <circle cx="11" cy="11" r="3.1" fill="#2ee6a8"/>
+            <circle cx="11" cy="19.7" r="3.1" fill="#2ee6a8"/>
+            <circle cx="11" cy="28.3" r="3.1" fill="#2ee6a8"/>
+            <circle cx="11" cy="37" r="3.1" fill="#2ee6a8"/>
+            <circle cx="19.7" cy="19.7" r="3.1" fill="#2ee6a8"/>
+            <circle cx="28.3" cy="19.7" r="3.1" fill="#2ee6a8"/>
+            <circle cx="37" cy="11" r="3.1" fill="#2ee6a8"/>
+            <circle cx="37" cy="19.7" r="3.1" fill="#2ee6a8"/>
+            <circle cx="37" cy="28.3" r="3.1" fill="#2ee6a8"/>
+            <!-- Scan point: final dot of the M -->
+            <circle cx="37" cy="37" r="6.6" fill="#2ee6a8" opacity="0.22"/>
+            <circle cx="37" cy="37" r="4.3" fill="#8fffe0"/>
+          </svg>
+          <div>
+            <!-- Brand: MATRIX -->
+            <div class="brand-name" id="brandName">MATRI<span class="brand-x">X</span></div>
+            <div class="brand-sub">New-launch filter for the Elysium chain</div>
+          </div>
+        </div>
+        <div class="chain-pill" id="chainPill"><span class="dot" aria-hidden="true"></span><span id="liveStatus">Elysium · Chain 99901</span><span aria-hidden="true">·</span> Block <span class="mono" id="blockHeight">—</span></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="token-banner" role="note" aria-label="MATRIX token">
+        <svg class="token-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#0a1220" stroke="#2ee6a8" stroke-width="1.5"/><circle cx="19.7" cy="11" r="2.4" fill="#2ee6a8" opacity="0.18"/><circle cx="28.3" cy="11" r="2.4" fill="#2ee6a8" opacity="0.18"/><circle cx="19.7" cy="28.3" r="2.4" fill="#2ee6a8" opacity="0.18"/><circle cx="28.3" cy="28.3" r="2.4" fill="#2ee6a8" opacity="0.18"/><circle cx="19.7" cy="37" r="2.4" fill="#2ee6a8" opacity="0.18"/><circle cx="28.3" cy="37" r="2.4" fill="#2ee6a8" opacity="0.18"/><circle cx="11" cy="11" r="3.1" fill="#2ee6a8"/><circle cx="11" cy="19.7" r="3.1" fill="#2ee6a8"/><circle cx="11" cy="28.3" r="3.1" fill="#2ee6a8"/><circle cx="11" cy="37" r="3.1" fill="#2ee6a8"/><circle cx="19.7" cy="19.7" r="3.1" fill="#2ee6a8"/><circle cx="28.3" cy="19.7" r="3.1" fill="#2ee6a8"/><circle cx="37" cy="11" r="3.1" fill="#2ee6a8"/><circle cx="37" cy="19.7" r="3.1" fill="#2ee6a8"/><circle cx="37" cy="28.3" r="3.1" fill="#2ee6a8"/><circle cx="37" cy="37" r="6.6" fill="#2ee6a8" opacity="0.22"/><circle cx="37" cy="37" r="4.3" fill="#8fffe0"/></svg>
+        <div class="token-text">
+          <div class="token-kicker">Official token</div>
+          <p class="token-line">The <b>MATRIX</b> token is launching soon on Elysium</p>
+        </div>
+        <div class="token-ca">
+          <span class="ca-pill" id="matrixCa">CA: SOON</span>
+          <button type="button" class="ca-copy" id="matrixCaCopy" disabled aria-disabled="true" title="Contract address coming soon">Copy</button>
+        </div>
+      </div>
+      <div class="intro">
+        <h1>Every new Elysium launch, <span class="hl">checked on-chain.</span></h1>
+        <p class="lede">Tokens appear on Elysium every few seconds — most are noise. This scanner reads each launch the moment its pool is created, runs three on-chain checks, and scores it, so the launches that hold up stand apart from the ones that don't.</p>
+        <div class="snapshot-line" role="note" id="snapshotLine">
+          <span class="tag" id="snapTag">Live chain snapshot</span>
+          <span>Captured <span class="mono" id="snapWhen">—</span></span>
+          <span class="sep">·</span>
+          <span>Blocks <span class="mono" id="snapBlocks">—</span></span>
+          <span class="sep">·</span>
+          <span><span class="mono" id="snapCount">—</span> launches recorded</span>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <section class="block" aria-labelledby="howH">
+        <div class="sec-head"><h2 id="howH">How the filter works</h2><div class="rule"></div></div>
+        <p class="sec-note">No opinions, no paid listings. Every launch is measured against the same three checks, read straight from the chain at the block where its pool was created.</p>
+        <div class="checks-grid">
+          <div class="check-card">
+            <div class="step">
+              <span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
+              <span class="pts">+20 pts</span>
+            </div>
+            <h3>1 · Recognised launchpad</h3>
+            <p>The pool was created through a known Elysium launchpad hook — Montra, Eleos or Ascend. Launches that arrive through a tracked launchpad follow a public, repeatable process instead of appearing from nowhere.</p>
+          </div>
+          <div class="check-card">
+            <div class="step">
+              <span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/><path d="M4 7h16v10H4z"/><path d="M8 12h5"/></svg></span>
+              <span class="pts">+20 pts</span>
+            </div>
+            <h3>2 · Readable token</h3>
+            <p>The token contract answers properly on-chain: its name, symbol and decimals can all be read. A contract that won't identify itself fails here — there is nothing to verify, so it earns nothing.</p>
+          </div>
+          <div class="check-card">
+            <div class="step">
+              <span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7l7-4 7 4"/><path d="M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0z"/><path d="M17 13l2-6 2 6a3.5 3.5 0 0 1-4 0z"/><path d="M8 21h8"/></svg></span>
+              <span class="pts">+20 pts</span>
+            </div>
+            <h3>3 · Sane supply</h3>
+            <p>Total supply sits inside a normal band for a newly launched token. Absurd or broken supply figures — the kind used to fake a market cap — fail this check.</p>
+          </div>
+        </div>
+        <div class="formula">
+          <span class="eq">Score = <b>40</b> base + <b>20</b> × checks passed</span>
+          <p>A score of <b style="color:var(--teal)">100</b> means the launch passed every on-chain check we run: a recognised launchpad, a readable token contract, and a sane supply. Anything below 100 failed at least one — tap any launch below to see exactly which, and to inspect the contract yourself.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="scanH">
+        <div class="sec-head"><h2 id="scanH">Launch scanner</h2><div class="rule"></div></div>
+        <p class="sec-note" id="scanNote">Newest first. Ages are measured at the moment of the snapshot above. Tap a launch to open its full on-chain record.</p>
+
+        <div class="controls">
+          <div class="controls-row">
+            <div class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="q" type="search" placeholder="Search name, symbol or contract address…" aria-label="Search launches by name, symbol or contract address" />
+            </div>
+            <button class="toggle" id="verifiedToggle" type="button" aria-pressed="false">
+              <span class="track"><span class="knob"></span></span> Verified launches only
+            </button>
+          </div>
+          <div class="controls-row">
+            <div class="chips" id="padChips" role="group" aria-label="Filter by launchpad"></div>
+          </div>
+          <div class="controls-row">
+            <div class="slider-box">
+              <label for="minScore">Minimum score</label>
+              <input type="range" id="minScore" min="0" max="100" step="5" value="0" />
+              <output id="minScoreOut" for="minScore">0</output>
+            </div>
+          </div>
+        </div>
+
+        <p class="count-line" id="countLine"></p>
+        <div class="list" id="list"></div>
+        <div class="empty" id="emptyState" hidden>
+          <b>No launches match those filters</b>
+          Try widening the score range, clearing the search, or picking a different launchpad.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-grid">
+        <p>MATRIX reads the Elysium chain directly — every launch, checked on chain. Not financial advice.</p>
+        <span class="mono" id="footSnap">—</span>
+      </div>
+    </footer>
+
+    <script>
+      var DATA = {
+ "chain_block": 17681349,
+ "scanned_from": 17663349,
+ "generated_at": 1796460609,
+ "launches": [
+  {
+   "token": "0x1e41f38bfe0a1e2696b3258b03189cfd4de97777",
+   "name": "P=Nis",
+   "symbol": "P=NIS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17681337,
+   "ts": 1796459981,
+   "tx": "0xd8a7d7409fc3b61da4dbcf9f984c5dc7d867f8e1e25c2cde92de4df1e0c4157a",
+   "pool_id": "0xa43f1d3c613fa74f60c3367b6412c9864a99a661315d11122159e197e230807c",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x7130853ed32f2702cbc77d0081615699cf031de5",
+   "name": "shep",
+   "symbol": "SHEP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17681240,
+   "ts": 1796459968,
+   "tx": "0x5d00c384f0d2ae1d9925b23642197ecd8858faf0ef0623aeefecc565fbf73201",
+   "pool_id": "0x251b6395243e309d01b7aa8fe77b48c8550bfc8617c78f8a78320ecb4bc47062",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xbc64d9901aa700cec4323b836bd11f9d36547f30",
+   "name": "Modelyo",
+   "symbol": "MODELYO",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17681171,
+   "ts": 1796459959,
+   "tx": "0x197c5fd4b5c47533eec57259c41c04b0fe785c351e4e88676daee91e24fee9cb",
+   "pool_id": "0xd6d7039ac6e0e13e5437e92dd94ab2eb35855d25de52d970d953948c2db05496",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x9f79947bcadc395e435e4d237a276de63c190661",
+   "name": "QPANIC",
+   "symbol": "QPANIC",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17681029,
+   "ts": 1796459940,
+   "tx": "0x6dd04146ce8bbecd08437b056bdaafab04c0d016e09e3be51a1e63e845a743eb",
+   "pool_id": "0xbe8be68b5ad6aa84408a89111d6097c3cb0988ed2dad2fa20ab9733ee7d9cc55",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x33e5ad83be59cf16efbda07b48202b51f51618d0",
+   "name": "Redcoin",
+   "symbol": "Redcoin",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17680736,
+   "ts": 1796459904,
+   "tx": "0xa28bbee27272b735651e699a53bb7e7945d7df69d8c4f79237a37377679557a9",
+   "pool_id": "0xac21670e68b6958b09dd7a75a14ba787291aa30a8f0d228a6a18ebd951f46f63",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x063f7cc5339f92a5fd7baf3d22233044fda1f327",
+   "name": "Montra",
+   "symbol": "MONTRA",
+   "decimals": 18,
+   "supply": 876827421.4628286,
+   "launchpad": "Montra",
+   "block": 17680723,
+   "ts": 1796459903,
+   "tx": "0xdab52b7bf2f5b538417992c48c4e1bf473c7e5ca1f5bf72aacf97c80cb70eec0",
+   "pool_id": "0xbab0fa50f0bfeb9671a9340e2e6edff954aeef9ad3e240844546d6d90d8e3820",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xb9947771a38fab00ba12204d507f7000cfb37650",
+   "name": "dogonputer",
+   "symbol": "puter",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17680319,
+   "ts": 1796459852,
+   "tx": "0x4f5d7a04d9c614224fa98f9e72a9ab49944a1cdc08a7088b139be3601e905d02",
+   "pool_id": "0x2e8f23ea5b7ccbdd6c5196339a7f55744c880c5200a964e6145e4103c8ebb217",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x402ed5e83f13fae6357c1e722a1a1d986a3a8a98",
+   "name": "The Great Freeze",
+   "symbol": "BIP-361",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17680105,
+   "ts": 1796459824,
+   "tx": "0x531c8af9112403ee14c8fd7fb39e67d07ba9d4ee02afb7bd9dfbe7d8e764f147",
+   "pool_id": "0xed3c5e1b1421abd3852d1d6fd078ef47911e35d8eac9d06b945d6aa85721c10a",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xc060f4bde00951eda991fe4554d6a7192a5b61b3",
+   "name": "text",
+   "symbol": "TEXT",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17679841,
+   "ts": 1796459783,
+   "tx": "0xd9c3ea3a3261676b90b4fa45b92179b9e098064c9f1511da1cc6aff3fb93d3c0",
+   "pool_id": "0xee934938ae12a0d5e580263d928ec92e4da78fe910c8fa84baa66667ff20702e",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x44258da3b714803a6bdc72d41f236d23a1c155be",
+   "name": "SHADOW",
+   "symbol": "SHADOW",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17679700,
+   "ts": 1796459758,
+   "tx": "0xae79c8fc9624e18395800f164e23206a8e3e839b56feab004648099a1c066c07",
+   "pool_id": "0x346e0a86acd4abca59df5ce31c80102638a4f4b8defaa52ba25d83a56aa5b9a4",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x3e5f67acd26fc215ecf90896d46b6aed216ea2af",
+   "name": "Satoshi Coin",
+   "symbol": "Satoshi",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17679697,
+   "ts": 1796459757,
+   "tx": "0x93f9f83245c90b5bc532c35fbe938cc1bf33617d30899798b79260e6707f1ee6",
+   "pool_id": "0x56ba34a953cb1a48d15c5ee2d87341ed34f82af243e2bb9bb3ab8f0dc4164460",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x1553667d9fcb552adc3fc1b4cd5738c7f4ded777",
+   "name": "The Frozen Bull",
+   "symbol": "Satoshi",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17679529,
+   "ts": 1796459731,
+   "tx": "0xcb8bbb58b4f3e36d905a2a99c221ab591f0d430603993e2c44121a876e60ef38",
+   "pool_id": "0xb5b1b151c03167d047ad33b3f42e6382228fae557461ecd6cb1e4a1df2f4558b",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x6832fff893fa5bcfd26861827703cdc7e5057777",
+   "name": "P=Nis",
+   "symbol": "P=NIS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17679510,
+   "ts": 1796459728,
+   "tx": "0x5d4f17a3d01c1cf6ac99d5093b37aa2bf7bc19e05f52a754bb0c6a55011e5697",
+   "pool_id": "0x2c2bbabf9f0d97fd21667e2f62d01ec46b69f05d67552e966126b55e868ca643",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x1980f1d8d2051b606131eb995dbe7cb418a56742",
+   "name": "ODDSY",
+   "symbol": "ODDSY",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17679400,
+   "ts": 1796459712,
+   "tx": "0x51d0c2be4fd146e972fc622c9aac1dbef21155507eb1c29dd4741a6a93919349",
+   "pool_id": "0x58ccde594ff1616552740ce43aca76b6ba5dc16dba968000bc9f8491b785e036",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x01615fae71c0a32ecc1c000c8767caa4a1839777",
+   "name": "The Frozen Bull",
+   "symbol": "Satoshi",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17679372,
+   "ts": 1796459709,
+   "tx": "0xbc4a3f1ac1b9672bece5f786547550ddc95696932c3a7fd5765ce4e379efc138",
+   "pool_id": "0x7fb9a93385a8b74d74706f186dc89001d8aea3f5f040f4c0708ffc4dfa8ad18f",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0xc2c09c0d03f63b3af455ede188f1ebd788527fb1",
+   "name": "ELCODE Mining",
+   "symbol": "ECODE",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17679367,
+   "ts": 1796459708,
+   "tx": "0xe8ced79f896edbe6634909ace1330f3c9fec92901b80ef3d987aa0ddcbc1a773",
+   "pool_id": "0x0b603de843d931e253e12fe3ea871ff8e1f16cbbb033cabf2d5fb4ddd0ac7d41",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xacf169e0eb9d2b83ac575ba10400d621025f59cc",
+   "name": "The Great Freeze",
+   "symbol": "BIP-361",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17679304,
+   "ts": 1796459700,
+   "tx": "0xcb61b69bd5e409330407fed74ab840bc6996b2d2777a15b7e6dc4881bf9309f7",
+   "pool_id": "0x4ad7c821222fa04c4c5e9f07b572e2f621533e1f74dc5e0a0cadcafe9e5fad95",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x659bb1c121f2c19638312048f0986226b464861e",
+   "name": "Bozo",
+   "symbol": "BOZO",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17679262,
+   "ts": 1796459693,
+   "tx": "0xf0a75af0e570eef5b91d503ffad1bcabddd5c291a4904258c14b7a5e90049688",
+   "pool_id": "0x1e7deadf0dc85e11cacf6f55a1b9bfba985fbce1928ddd16cfdbc811c0c5772c",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x894d066e22a0974a3d85888f96d37da2c4ad9489",
+   "name": "BLUB",
+   "symbol": "BLUB",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17679079,
+   "ts": 1796459661,
+   "tx": "0x49b2579d5ea6001decd02c2d519e14855fc9ac923a445f0d2fefb1a841c6117c",
+   "pool_id": "0xac1988c6445146794178f39ea6322902b1b5002d0f8362279a9d11b93bf74423",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x9754f3e8d5753d2f22c063094f2f5c233177db58",
+   "name": "Make Montra Great Again",
+   "symbol": "MMGA",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17679073,
+   "ts": 1796459660,
+   "tx": "0xc5f86dd2bd5dd08ef32654d19f0863d47ca2734145824d32e4c7c593a8c30909",
+   "pool_id": "0x466e56aac300154ef97427cd9b5d44c02e6aa5942236987c92c3c605f72882cf",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xca9c21074dc315ffd51c9350065f2399750fbcf7",
+   "name": "text",
+   "symbol": "TEXT",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17678832,
+   "ts": 1796459617,
+   "tx": "0x88fe686b384157201ebf84f99685ebcf23a451167ef421f2c01661b49af43602",
+   "pool_id": "0x90bc70aee8ab807318985cf61e3491429945921ca057ca231589d64b52eee6f4",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x8787e01efc650f24dfc6beaebc86a280dec70315",
+   "name": "Satoshi's Coins",
+   "symbol": "Coins",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17678738,
+   "ts": 1796459600,
+   "tx": "0xf1c293b5a69fd584c148e9886f57fa0b708b3896a5fac25e5bc3aeb98756f3bf",
+   "pool_id": "0xa8c55fbf4ecef0bd271063f8decc632744aa7d8557495750987698df05bb6cae",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xa38d78b3ab8c5348be380085ba1de8e1be72dec7",
+   "name": "Quantium Inu",
+   "symbol": "ANTHRP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17678665,
+   "ts": 1796459583,
+   "tx": "0x5ca5e0408f26b4ceb8caa81671fbc54dec9da0a566a7021d64ae0c74e30a9c0e",
+   "pool_id": "0xe35c9e4506be9c12650bc2dcd6d3ea9f743f2c1f3aeb0ae2b8279c896b28e181",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x85749995493d24d11fea893dcea54ba163076236",
+   "name": "$1 Solana",
+   "symbol": "1",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17678663,
+   "ts": 1796459583,
+   "tx": "0x96a11a9631ce00a22fb52cca23f6966a7b9c1f2af738c62d37cb32471f357ab4",
+   "pool_id": "0xf575873fffdc002a9c18b3ba18cb87757ff98f6d8948f29da1423af9ab65f065",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x5f6c65f6e75855078eafc5fe4b6f88b52c5ca75b",
+   "name": "John Doe",
+   "symbol": "DOE",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17678641,
+   "ts": 1796459579,
+   "tx": "0x133268898d17aa7d714743291c879b369136aacf2321717d50749afe20ef9a12",
+   "pool_id": "0x06fabbbc531cef5593e3fab8311a6078581eeb431baacd4e40452e6dc6361519",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xf30e11cce7e0de15b218620a33c3930ca73b3165",
+   "name": "Tonald Drump",
+   "symbol": "DRUMP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17678576,
+   "ts": 1796459564,
+   "tx": "0x3b4773e9fa997f83c0bf627fc791ac8721962668b860fcbbcea068c4d6078fa8",
+   "pool_id": "0xd6153b17de552817e9a3c7314f92519ef272a2d51d53032a8e84fabe9d40c45d",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x0f6bb5dfded8759fd9b881e9d46f18de21bfca4f",
+   "name": "P=Nis",
+   "symbol": "P=NIS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17678438,
+   "ts": 1796459536,
+   "tx": "0xda0ae365ab4acdc207205731ff45c795d2e29068d8ba8e938284564bbc23e02d",
+   "pool_id": "0xed10397bc11cfabdac2f76f438e6ea9af373a800bc261215cdf6b954120e984a",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x1e7876e3d3ce3e045b9020a08cd2db8d48416c15",
+   "name": "shep",
+   "symbol": "SHEP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17678294,
+   "ts": 1796459512,
+   "tx": "0xea597dc12fae364f1fd1be2ac0b9083b496c5e38365602bb38f56c81541c83ea",
+   "pool_id": "0x9f5e3ec80189e9ed5c4db3daeb583733bcde9229de23afb8c0ae00d15289cd93",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x850b261f361ac8f220a55a9616fd2bbeff8a5f7e",
+   "name": "The Great Freeze",
+   "symbol": "BIP-361",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17678288,
+   "ts": 1796459511,
+   "tx": "0x4dcecba30aa2bbbf4beff097aaa2ce99e1f639a76ffcccab70349f3fd792c9e3",
+   "pool_id": "0x7d6661165a6da604e7da24608b68330de5a1c8ed1a4dd4a3eb365196ee7e5ae3",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xb334315f7ff01cdd7dbbe69929bbc2e29e2bd409",
+   "name": "text",
+   "symbol": "TEXT",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17678223,
+   "ts": 1796459499,
+   "tx": "0x9ad473931f9b7b654a75eec923af1c94d92eb6a648c5809151abd1c32fcd8516",
+   "pool_id": "0xfccfa36c53b3039be6c328078c8846c38a07f1167e339edf4149a9786a33950d",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x2cfdf5d86b9f5737d52f3078e419e230972b8cce",
+   "name": "KNTQuantum",
+   "symbol": "KNTQUANTUM",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17678198,
+   "ts": 1796459495,
+   "tx": "0xa6d010707ca65ad42c15b56fb2847495db3b3b9f2da30ab7688d9a0bf9e04f3a",
+   "pool_id": "0xde10d912071bac595bb748836b2351e2b2f1c0a3e633f71c5ccdd9f859b2965d",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x662057dcfaaa84b2112cf8c9a3e6f1c9276b4780",
+   "name": "Quantium Inu",
+   "symbol": "ANTHRP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17678118,
+   "ts": 1796459479,
+   "tx": "0xb71b23730578ae0aeb8ff40f8d9433653bda661c72383939e59fe85b9f5d07ad",
+   "pool_id": "0xff31defd700acfc6a6b3772e75a4386f525732104ed32be6c0fc226973ea0c41",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x070ba2d5cab1f145b71486b293ef93cbe0ee243e",
+   "name": "QuStream",
+   "symbol": "QST",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17678070,
+   "ts": 1796459470,
+   "tx": "0xd72ceb53e74ff959fedf47a5de67dc1ab4bc965ee27f2853ca3cfa0913fe4792",
+   "pool_id": "0x51a383af128db6d0841d815b0e5e633368f97322b1ff431aeb899e3cc0754da2",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x7095e94f15c295c19b03f08462ade9db53d5379e",
+   "name": "Lynx Finance",
+   "symbol": "LYNX",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17678047,
+   "ts": 1796459464,
+   "tx": "0xad78e33cce505d900dd2dab8b9c538c635d2ff5b65001bfacfabdf8389cc4a49",
+   "pool_id": "0x68f1d76f5ef46914f0cbdc8c7a89e194095252d8967dd6bb9d966e2a17ce86f9",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xc1d1ef4a0b1014f27903711d845779ad7ade92f1",
+   "name": "FLOWI",
+   "symbol": "FLOWI",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17677930,
+   "ts": 1796459443,
+   "tx": "0xe429b7cf9ac96be9a66052734129118f2a9c352f0df30e63f0785038dac3a057",
+   "pool_id": "0xec9f035f4c61e7411d1bcd97b9b823388f93288a8de38b920fec4886689e937a",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xb670271690fd77b2c43a41531465ad86326de178",
+   "name": "Bozo",
+   "symbol": "BOZO",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17677825,
+   "ts": 1796459426,
+   "tx": "0xb9e5b368f1002e7ae044e397c992bb3c11a8eee1d31e08e080fa25f1d36151cf",
+   "pool_id": "0xe4253128899821f4724f7df055b97d9e11d85457e8bb42a38b305aa46c3b24ab",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x5094a83ba5b3425a02426bfd8f4d362e2789ad9f",
+   "name": "yes freeze",
+   "symbol": "YF",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17677785,
+   "ts": 1796459417,
+   "tx": "0xc80f53fb7a7710f5eadb71878c690cb8515d2d90cbdf6e9871eae5d281930a80",
+   "pool_id": "0x2f85806012b0691b76bca79b13b6a725a04fe7ca9564884dcad879ea67ffc1fd",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x8e82fde83d9cd33e1e8d4cb2166a70b568a8c0a7",
+   "name": "Quantum Proof",
+   "symbol": "QPROOF",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17677570,
+   "ts": 1796459375,
+   "tx": "0x26ca9fa51b48a4e27508d4e032ca2c8158e0e8cc821fb9a2cac90840568b5a0b",
+   "pool_id": "0xe3e3db48685de2cefc205304867695e300d534cfdff1adbba6b105b08b3e2704",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x6714aecd9c9904e00cdbc6f1a0b249674b538d31",
+   "name": "No Freeze",
+   "symbol": "NO",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17677483,
+   "ts": 1796459356,
+   "tx": "0x0febcb0adb1f2d46c65d3066725c5e872977d7491643e99634aa6d59bc328a9d",
+   "pool_id": "0xc3d9fc68856072916bec960f7a80a21da55e7f904ed07b6f40cb5aba9cc20cfa",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x85c1e2437dee12ba7569e8a004b16d79f7d92597",
+   "name": "S3XCOIN",
+   "symbol": "S3X",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17677396,
+   "ts": 1796459339,
+   "tx": "0x33d45e457d9b9bdf5966a40405666b6b59fd76e8fe85963bc7899783d9155205",
+   "pool_id": "0xa1b343dcd18ab1825731661e55a002a8245139972f85a2c0c252d77f5673cf11",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xb3d7250c3cfe09b127b32443b8629104b2c0c07a",
+   "name": "Commitry",
+   "symbol": "CMTR",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17677336,
+   "ts": 1796459322,
+   "tx": "0x49ca0a8051177e7cb65830879b8e1eaa29b01e6efc2c59cad384a36ec127168e",
+   "pool_id": "0x88ad6e3e2edd1773da00dd23da13316a584d397ec986d5ab1d19e1f4be0e9540",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x4281d1920d3e11bf1327aacb2fb77af00f09b777",
+   "name": "No Freeze",
+   "symbol": "NO",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17677331,
+   "ts": 1796459321,
+   "tx": "0x70a414303e50611642d2612064ac4adaddd8acf3bd1d78e7ba3d48541b544696",
+   "pool_id": "0x43654abb28b4ee540d18452afd25f498f0f722ed747f06a45ac964439294c00f",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0xfbeb7991c2eba85a9c34f43f7bc051e5a1687777",
+   "name": "HyperMomentum",
+   "symbol": "HMT",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17677314,
+   "ts": 1796459316,
+   "tx": "0xae6ce7f3400346333d36b7a83a12c26eef6334e0ab5fbb6c205653ab9c62c6d6",
+   "pool_id": "0xfac278bd46b905142c9ebb9b9be7087c73fcff636d99ac72d5124622cd602dc2",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0xece820da6f0fec419f7f520e5cb74df720cd503d",
+   "name": "qSAFU",
+   "symbol": "QSAFU",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17677139,
+   "ts": 1796459271,
+   "tx": "0x6152ef92da192a40fef41f3fd1cb18f3af339f21e11ce71fbf05f55ba28811a7",
+   "pool_id": "0xaf89661fe381891ee5a0f18d01b7e958a618f20d7c294932567866f24a58c7cb",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x7a6f74d69f82bc4dd6fa1c1b89804a04f2f58ba2",
+   "name": "make me rich make no mistakes",
+   "symbol": "Grok",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17677071,
+   "ts": 1796459256,
+   "tx": "0x2232894fb70b1115fa9fdeefb3c72b836b3aa2dffea5c01f145b15abe6f3f2b1",
+   "pool_id": "0x5ddb90fd7c7526f30a5f78360140b4a741c14f828119912342e20c79cc634c80",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xbf26cb6a66c2df3a3bc5c2e271e207804bfe0cf7",
+   "name": "Cold Storage Inu",
+   "symbol": "CSI",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17676995,
+   "ts": 1796459244,
+   "tx": "0x9704a4cf3fbbd72645cd5af14e118e5e328795a572ce1950d47d9238d0f55877",
+   "pool_id": "0x3f1557dd060ba1626326fe2061a7d68ee2dfc13da626202cefd8d5b4ac574f83",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xa2693ad3fc7bd8d64d7ec3d66d086febcc0fe3cf",
+   "name": "Frozen Inu",
+   "symbol": "FI",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17676970,
+   "ts": 1796459240,
+   "tx": "0x8e04333dcf8c77255121530355829d12fc236ceb2b865efa2d2c3921fd7420ae",
+   "pool_id": "0x2cd77678e4b664cafedc49e09c36ae0a35fb10e2ccc7b4e7f995344ed5784efd",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x15e9c9a41d40ed8d8c65ff986e0b03e8b9aa7875",
+   "name": "OPSEC Squirrel",
+   "symbol": "OPSEC",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17676676,
+   "ts": 1796459190,
+   "tx": "0x711a7c4f021208366af27c5098a5a641b588617b9889d9b1ebde578713a22dcb",
+   "pool_id": "0x9929626bd4d33761a5b23bed96ca3cfe195b07d2b317aaf9f1e0bd401bbb3a48",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x2fe00192825e4a1bcd9c1ac92cd656598e088344",
+   "name": "Freeze",
+   "symbol": "FREEZE",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17676226,
+   "ts": 1796459124,
+   "tx": "0x507b21d43a09139fd3a3b0cd721f4c7a4d32dacaaf1a2c136417687e67bdff5f",
+   "pool_id": "0x92712fce1bdd40643efebaf6b34b8a8221d560f43b4300684fba872d69324395",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x6a60f157e3372e075ba6a1913bcaef23aa193ec8",
+   "name": "NanaByte",
+   "symbol": "NANA",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17676195,
+   "ts": 1796459119,
+   "tx": "0x9966aaa6ac67fc28deaa703080af5be9a91e29ee8a172d9b74d297d8d94d3dee",
+   "pool_id": "0x531004062b835b829d633a8bf1e71b80b029b775572c32866a2f2d8898285f44",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x42d2238cce4cf9d5651c3015b490841a90750517",
+   "name": "Post-Quantum Super Puppy",
+   "symbol": "PQSP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17675946,
+   "ts": 1796459086,
+   "tx": "0x980ee39f04f596d7639db5e97df34d314c25beafc09f05018005162b898c5c08",
+   "pool_id": "0x2a7b5b643c61881a0aabb05e0569e17d8c72a375ac46af8caddc0cdbf4c77d56",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xec76e86736701bd4a9b13e7324025216f24bf8d2",
+   "name": "Wire",
+   "symbol": "Wire",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17675796,
+   "ts": 1796459067,
+   "tx": "0xbd414f4fde045b37acf440aa13fb4c698233db28ef8c8022cb324695cca43cdb",
+   "pool_id": "0xe9ebe2125624377c84eb74ba6ce2adec79d88037eeb0c560b0e0dcb12b3ffbbe",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x337ff4b9c8d055d5e6dbe793df2b36c321650001",
+   "name": "FreezeCoin",
+   "symbol": "FREEZE",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17675450,
+   "ts": 1796459023,
+   "tx": "0x23c7692490f1ed1b983f1d25fd0ef750e2ba9b4cbddbbbb7cdb3384111145b2d",
+   "pool_id": "0x5fdd9301ac87edf063056f2213cb84b2f5372da563074373a692267ac5409aea",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xa9538c194c7e2fdb9e9844397240e76e6fea8a32",
+   "name": "Sublet",
+   "symbol": "SUBLET",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17675403,
+   "ts": 1796459018,
+   "tx": "0x5515e67317fb5e906f7efee573155fdf6b2bb97b78f92be07480f85e1b65e46d",
+   "pool_id": "0x761d4d5de5cb35231b5e4136b56e6cf8d37ba70d6214c9a38c697e94a34ab3e0",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x1ccfaa5cd33a5e4069537112450ff523bda2b6dd",
+   "name": "DON'T BUY",
+   "symbol": "DONTBUY",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17675381,
+   "ts": 1796459014,
+   "tx": "0x7faa4b0e6402b3b4f351c6108c5d91b9acb5d595a214cc3ff0f0bac68169803a",
+   "pool_id": "0x852f0730f9dd36ea37e3c3d3868c9368fa20a04bf3709a30b888c0a7a9153e79",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x5eb5647ae650db7cf8b49bf80e77cb1fbf78373c",
+   "name": "Warren Currency",
+   "symbol": "Warren",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17675224,
+   "ts": 1796458996,
+   "tx": "0x0a58c77eccc84ea893f3221b5b50436e93fb35cf37805c65a85284be4a93082e",
+   "pool_id": "0x502a0c72aa39a0440034a11eabc8c8a6cc9d220cb266b705cd2c4dc0f3da2992",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xfe5d3119353ee747be9eee608da7d4364ae0cff7",
+   "name": "D33P",
+   "symbol": "DP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17675079,
+   "ts": 1796458980,
+   "tx": "0x1980268bb343b88ca8aaabed57759a418cd1e394d2c05fa1a10b288c67a7f277",
+   "pool_id": "0x2ef45b4f0351b8f5abc492c857614fb03f3db268ee455e5a0d962c37cfba3a61",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xae4344ebd4a596f75e70afda37554cbf6e82e72e",
+   "name": "SatoshiCoin",
+   "symbol": "SATOSHI",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17674957,
+   "ts": 1796458966,
+   "tx": "0xcf369ec5db97b0b0240c28bfee4b527bafdfae49d5a5ee87ff741d6c95fdeae3",
+   "pool_id": "0xb33ba59e5ba6f2c055fc95d99426996976a732754bec61752e972d82c38e2525",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xc0f6e9896dc5eb6d4c01b4d8629068c377a82c30",
+   "name": "%appdata%",
+   "symbol": "OPSEC",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17674872,
+   "ts": 1796458956,
+   "tx": "0x277a9fea30ff06abbc6193ad80cd493db19b32cb1d2dd86a1b28ab896cf45b36",
+   "pool_id": "0x3b8af0c0ec6beacdcf0437835ba58ddcbeacc14e67ffcaa057d1307ecad69700",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x25df5b12b39c1fbd784187755cbc3aee51ce8777",
+   "name": "No Freeze",
+   "symbol": "NO",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17674721,
+   "ts": 1796458939,
+   "tx": "0xbbdefc4c8a87154c30f71c9f3ea064374e59fa984ab68abfa7973589d49011a9",
+   "pool_id": "0x110880df16dce08d9c709015de3d649bb997da180ccc08bd8757fc5741b042de",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x5d4e9950df121a91380edfb4ec1bcf8af2acea4a",
+   "name": "Satoshi Coin",
+   "symbol": "Satoshi",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17674697,
+   "ts": 1796458936,
+   "tx": "0xd969754808b3f8f66a185c2ba4e99e907e36bfb6f5eff659c25e1c375f3cadd7",
+   "pool_id": "0x3675e72dd15e67b27ab3ff609fa76600a9cb4c9848c97c6178abe856a83142dc",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x6332d73ba121a941a0f3c38b8f2595a05591a498",
+   "name": "M3M3CO1N",
+   "symbol": "M3M3CO1N",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17674696,
+   "ts": 1796458936,
+   "tx": "0x593daccf08064f34dc63a766e579e539b325580ebe2ae9e16ebc1793f66d66b5",
+   "pool_id": "0x7accdab151222cbe622e3de83a6664ac0569a9ab6b89e5fc1476dc06bf3f9167",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x0a746044d518b003c475874cd751f8b7532d0699",
+   "name": "OPSEC Squirrel",
+   "symbol": "OPSEC",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17674631,
+   "ts": 1796458929,
+   "tx": "0xe19121120124e83460647d7175b32017899f67b70c6ee7daaac5b10e7febb6eb",
+   "pool_id": "0x053aef76daa5fb1fe83e28b28ec0a5a300cad164750a98930078e85b3adfef01",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x347d96fa06a657647bb534b51b4bb30a75faff00",
+   "name": "Cape Still On",
+   "symbol": "CAPESTILL",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17674620,
+   "ts": 1796458927,
+   "tx": "0xb1015f33fa91ee00902de8323e4ed648f709b5afff4205da9953e28093827f5f",
+   "pool_id": "0x7cf881eca5629a9bb29434cd5742eb74f248d16f19926fcf74dbe405d9dff78b",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xc7fd320d6bf36e0e50ebf507f81965374710297e",
+   "name": "Freezecoin",
+   "symbol": "FRC",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17674601,
+   "ts": 1796458925,
+   "tx": "0x03cf26c2406dffd82e7d6f935175d2dad734fca5c64da6c3c83a3df26ae07af0",
+   "pool_id": "0x6881ccb85ee9dbe0c98dff95b4e1bb8a5dce40a02eee2c2de409d3e6a8bb0382",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x667e76ebad92ecbf861050c1bb609158856b7777",
+   "name": "Hashward",
+   "symbol": "HASHWARD",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17674547,
+   "ts": 1796458919,
+   "tx": "0xa7c1f61cfb078e1742d760666d69268240d318db8950a71a94beee2541703046",
+   "pool_id": "0x7a62e7ccdd44e561c123f62541e89e498be69fa6452f2f8a0deb7f86cfaa41ab",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x671bd9beba4940c8eef8c89a93c66c5172f98c7e",
+   "name": "Loopring",
+   "symbol": "LRC",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17674389,
+   "ts": 1796458901,
+   "tx": "0x368e1a430c1dc0392744d1921253c59302c09e22fa8d31e82be990cbb6cae761",
+   "pool_id": "0xe019b187d871e747eac14fcfaf433c68bfef76a9aa71a12d47c5f6caaef10f23",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x775152599d22535b1aba09e7ead7608496f9f0ae",
+   "name": "Anthro Ants",
+   "symbol": "ANTS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17674357,
+   "ts": 1796458897,
+   "tx": "0x37e8ae0b0d18e157aa656eab48db4be74b3f1e0ecbfa9550dfe4ba9b8503c25e",
+   "pool_id": "0x2440b1b9fb770b43ab4e964a4e3d079c8dc17603c36b56cac971aa1b0a4998d1",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x485dd3fc4ea393e727daabbfd5b8a768643e46d6",
+   "name": "Murder Hornets",
+   "symbol": "HORNETS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17674149,
+   "ts": 1796458872,
+   "tx": "0xd10e4312c8cc3f0314f02ed5ca2a0778839193af1f214b20b920dd81684852ea",
+   "pool_id": "0x456e090206f0506d679f6c0052144c2bbafea3772a679529bbfeabaaa75a31e6",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x5e0cb89b83c2b2e8d8c0a2937aa0cf9e62510f23",
+   "name": "SpaceXCoin",
+   "symbol": "SpaceXCoin",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17674094,
+   "ts": 1796458866,
+   "tx": "0xd0d6421f554bf853231c2da26fed2aa475a3bac6e8a7968a25db04e0259f3564",
+   "pool_id": "0xe68472e02222222e5533c0a3e1bfa0af9ffa5d9acc08f5a40596e816219e343b",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x9f78c4423780102b0a2ca3a0f6e8677aead1a213",
+   "name": "Rent House",
+   "symbol": "RENTHOUSE",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17673887,
+   "ts": 1796458840,
+   "tx": "0xb5a0a6b89944ac8144eebbf22ceccd107452f5f878af6c3374cc27bf8990adac",
+   "pool_id": "0xc0d3be7f5eaab9085a0284748194c2baed035a4feb60e8a1acfef95ef27d7fd6",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xddf2c39f52c2bc086d44e227eb50f44ce9c8fa03",
+   "name": "NanaByte",
+   "symbol": "NANA",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17673870,
+   "ts": 1796458838,
+   "tx": "0xc23f6695a6e3ea4b43c7b81ee2c15b36bc4135809b80c128cbcd923b78183ece",
+   "pool_id": "0x5246b1a16dcebf059f48f7885707ae61b845106879b712f40f2b99073d917f33",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x3f2b19b3cc82d1f57d24bf87e5608b8a653a8935",
+   "name": "\u540e\u91cf\u5b50\u652f\u6301\u8ba1\u5212",
+   "symbol": "PQSP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17673829,
+   "ts": 1796458832,
+   "tx": "0xc4ea61dfd5e0bf54b399a9ccdbcdc29506c663aa49310076fc739c6f14bd65aa",
+   "pool_id": "0x61116674de2f51c2773c0518e7af11bd4411c7a687ba711a037154a45e09164d",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x9bd467299ebb56ed7a46c4e54e90c0be2e488bb2",
+   "name": "IDEE",
+   "symbol": "IDEE",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17673818,
+   "ts": 1796458831,
+   "tx": "0xa30cb787db39aa1f29e64a07e7ba9e3130a704415fe97edfd72a5f5399e3f082",
+   "pool_id": "0xe271f7f71cbe240da344df1e07b81d3b986e343b8068cfff51a19fdae2495e4b",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x6a3a3d2b44baa4dce27ed97f297e73c6822f0b87",
+   "name": "Rent Guy",
+   "symbol": "RENTGUY",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17673600,
+   "ts": 1796458803,
+   "tx": "0xe1d745821bd082f9cb23764ebdddf7885a4aea8a1b275cd034bd9e2164655fb6",
+   "pool_id": "0x89993f53f6ecbc0e3d0d0d174eb55f57ffafb8ff736cc2f4275329d0381e240a",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x9bd59ac70c3a396bbb6549d40342a7e2a0a768ad",
+   "name": "Cash Paws",
+   "symbol": "PAWS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17673589,
+   "ts": 1796458801,
+   "tx": "0xfd5f5d32122efa7436426066eab0c5a0d2055cc461d7d431ba4b481d9e51db00",
+   "pool_id": "0x1eb338a348e52989cedc6aa21f04ddaa3c3179a2e8fefaf87dfe4cab4b747dc0",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x361cd0fd783ef2e6a731f50f160637db3e353e04",
+   "name": "Post-Quantum Solana",
+   "symbol": "PQS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17673482,
+   "ts": 1796458787,
+   "tx": "0xb4b8aa2282b136346fde4a49b89a630ae963c09fadbbd8ab18b463f071fb7a15",
+   "pool_id": "0x748e6bcca12bb2a07e8361091cc1836ceb36b8c77d24fc29ac73b18de6498b6b",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x35444eea04b320ca43329efe95d378f99cc8dbe4",
+   "name": "SP3RM",
+   "symbol": "SP3RM",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17673330,
+   "ts": 1796458767,
+   "tx": "0x645b9e29eeff992bd25929f063ddfc36d5ece8da6789afe65707ae69cc180cb0",
+   "pool_id": "0xd6e91ae0731038445915bf4090bdba0ee10e8171dc2a619c603a7efc498a7c88",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x3677c7f62ccc4ad80109f8effa1b56568d59dd90",
+   "name": "Post-Quantum Support Program",
+   "symbol": "PQSP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17673147,
+   "ts": 1796458745,
+   "tx": "0xb9d4b4e0693043887cd7727db8040f7420ef425d410f3be7c5177330b0a1a1d3",
+   "pool_id": "0xe50aba3a679d5ed7323a112e759341404b2406d333f0e7f753d65f3a85fdcfd5",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xdcc67320bf21f93687c87a31d3ff6d3ba127b69a",
+   "name": "Warren Currency",
+   "symbol": "Warren",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17673088,
+   "ts": 1796458737,
+   "tx": "0x33019b445a93fd2d86dfce7c3b27b039fde59ac3a33334c62fa215f47c2d7978",
+   "pool_id": "0x6396f05b6bf588de08a165229c5f428753626208caa96017f5f1227f17cd0a3d",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x8b774899c852aaea30f745112e21eb4faf29c23b",
+   "name": "TEST",
+   "symbol": "TEST",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17672822,
+   "ts": 1796458707,
+   "tx": "0xfe6f62a88f0ff85d4caad1d66f190c181ff12ea06a26d4ed8297ebb8933f1551",
+   "pool_id": "0x7a6b414e07f120fd1e9b857b7171900c98314f0729d12e5e66f14ea37f2fb4b0",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x0bad1494c694029bf057ab53f1246df444ff85a5",
+   "name": "p256",
+   "symbol": "p256",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17672618,
+   "ts": 1796458683,
+   "tx": "0x36844c6d50b56d57d8fef94d22d56f0cda1f198cd225258d6312a629ea5a7b29",
+   "pool_id": "0xfdbb4e978ea48e0142b2b38acf59482accbd44ca7999951bf73beb94ffe18ead",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x25c4a05eabeadfb60c8088136f1dc0cbe6e900df",
+   "name": "Chord Intel",
+   "symbol": "CHORD",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17672417,
+   "ts": 1796458660,
+   "tx": "0x19fd55672216940362a5465d23ba468e833d1e24050390e0a48652103080e79d",
+   "pool_id": "0x1d514a4635bd68e4d3690178815926dfb9d4ebe9d5af350ea97ac2e24f332555",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xa1e262a9da2b48363daa800de60acf856f1086ef",
+   "name": "Warren Currency",
+   "symbol": "Warren",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17672113,
+   "ts": 1796458626,
+   "tx": "0xa146d1d57c8ba834af10b1759aa8710c8ec2244dd7a28dba78efdeee297ed0c5",
+   "pool_id": "0xea905326872648f38bf18e0198898c0a39f9a0331d48e4cc014cf6b5b7c37a2f",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xd0252ec01551b8e49ebde76e9f0b684ba7f68238",
+   "name": "Post-Quantum Support Program",
+   "symbol": "PQSP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17672087,
+   "ts": 1796458623,
+   "tx": "0xc8b0debca6776aef9e916eb5ad56504765b873bbce5b4312d8ff525a78944af5",
+   "pool_id": "0x42e4a44872dcac288b849c45e337cddee218ffce2974221a24ee645896ed3f1b",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x670a49184b04cc9f13089d406b4ea5d35928fe7d",
+   "name": "Post-Quantum Support Program",
+   "symbol": "PQSP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17671882,
+   "ts": 1796458598,
+   "tx": "0xead095c0b26f64c8f0a65ae2a661599713c2824edf36a83bb35a3402e57b21f6",
+   "pool_id": "0x63d0d55b692f169f2a53646bcf599b6ddc8d0764b0e2e3b722dbf2e037bf8724",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x610e48b50c3633a6c29ac78e82a0ebf077ee7f3e",
+   "name": "The Frozen Bull",
+   "symbol": "Satoshi",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17671629,
+   "ts": 1796458570,
+   "tx": "0x938128fdaf58f54748c66b8601ec3ecab88e75a636404e55423744b36793735d",
+   "pool_id": "0x9b9f439ec6d5f82d6117d0c6a24e443319208b0511265aa1235c444adeecdf78",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x46e7497ef94304b0f1583ceaf236bab90446ef07",
+   "name": "caT",
+   "symbol": "caT",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17671575,
+   "ts": 1796458564,
+   "tx": "0x6a40c62adadfeb7945f9327ee9b23d96759cf61c52b5e01e1ed87b8175e3de96",
+   "pool_id": "0x18a6e776093a21a0f8ba5fe3b94c45b64443dbb38245ca0440f77cc8ed81b558",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xd94629fea35800a333508036ca27159db0ef5777",
+   "name": "No Freeze",
+   "symbol": "NO",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17671355,
+   "ts": 1796458540,
+   "tx": "0x50009bf57a9de98ee29d46b18858508083f6d149e9047d8c22807b47b90a3ef3",
+   "pool_id": "0xe0b05ee311fa9be9da4f73523ff9d708ec9aeea52f83029470665bc041b9083c",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x800288e2e11bea1c1c6c72838f5fca888280017d",
+   "name": "Post-Quantum Support Program",
+   "symbol": "PQSP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17671332,
+   "ts": 1796458537,
+   "tx": "0xc80970c047042b88cf383000d23d2c5ba30ae3e2a1d0b31565a376e9cc2ff329",
+   "pool_id": "0xebefbb8a638c297e2ee5e44c93d9eb5da5f8a6f48e2d40b67b736095373130f2",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x21ac38cc9f6642cbb04e512dac231199a9fb3324",
+   "name": "Hashward",
+   "symbol": "HASHWARD",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17671061,
+   "ts": 1796458507,
+   "tx": "0x7d81081c0e6422c1bf99e05d86088c789aad6110fded7ca07fa39914737bac6b",
+   "pool_id": "0xcf692dd95b5df698c6d7eef8216ae1312e824ff35fc102385c3166876778679a",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x1e6a1ff541f3109bfe6e623fd78fefcbdf0796dc",
+   "name": "GLOOP",
+   "symbol": "GLOOP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17670910,
+   "ts": 1796458490,
+   "tx": "0xdbaebdd4c692cde5e2a876ec1fce3faaf3de3341953e76f9617c7090ef035d5c",
+   "pool_id": "0x9b4c4d00cd3d52869c377e936aea8b94489cf2d06e452320bff1c86ea90b44ad",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x09c8b2544d60882e96958b02f9fcd86e1aae7777",
+   "name": "Ballast",
+   "symbol": "BALLAST",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17670895,
+   "ts": 1796458488,
+   "tx": "0x38c7077a9b386760ac2b043a8dabecf1ba4f1b8f7c100eb0ec09485a8b2ac259",
+   "pool_id": "0xe7624a8724bd2acb86f67cfc497be79040df3343f0ae4e2fb6f3bc81e4467e5e",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x9a1a74684765531e5b4303482580008cf8e8523b",
+   "name": "Post-Quantum Support Program",
+   "symbol": "PQSP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17670643,
+   "ts": 1796458458,
+   "tx": "0x5a75dfaf5bc3b1f2bd22d542693c13bcf25c810348bc00dd8abaa039bec22a0e",
+   "pool_id": "0x00c314e887a3359671aa9e6a883c84c86516b6bce71e59f48f1f1936aca5ad35",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x77e2f2784948b226b14e1e1fc1a4073d490e5ae5",
+   "name": "Post-Quantum Support Program",
+   "symbol": "PQSP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17670554,
+   "ts": 1796458447,
+   "tx": "0x6ce637f52fbf20079a77850f83c62cdf0508bd7a647e83515baf11164e5ef4e3",
+   "pool_id": "0x34c7a1129c7f20386c0fc7a9eb4b537aac0593fd1874013e634ba16943501af6",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x61da3b4ef63fc09a61eb30c8c1603ee52ea8040f",
+   "name": "curlnut",
+   "symbol": "curlnut",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17670457,
+   "ts": 1796458435,
+   "tx": "0x006c274ca574ad29405b1ef3949fe0dd8f365381734471c673f4a5e66c291742",
+   "pool_id": "0x82f4f781617915189d06c84cda208db5808dd511aee1a6b0e913fe9da397f6fb",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xf6d46a102a224b623c003eb2404e0260ee822668",
+   "name": "Post-Quantum Support Program",
+   "symbol": "PQSP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17670416,
+   "ts": 1796458430,
+   "tx": "0x54f25287a631e233e572697e8b0bfffb4d181c9dd7dcceb60aded9ae319175f6",
+   "pool_id": "0xe5145be29bda0524ad0867d1d6728e4568cdf2a7751933a5e08a30c28acda99d",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x08d68730b6d010aba65c7b6552895b2cc8ae96c3",
+   "name": "Mark",
+   "symbol": "Mark",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17670260,
+   "ts": 1796458410,
+   "tx": "0xd82405d7bae29c062fcc5405cab920a36b5697ea0ed35ed06cf1b559977432e2",
+   "pool_id": "0x138431821dc7ef053179a74c41352a44873d5ad580936188d621200293a59b79",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xd71d1176d3ffb14d3faa3a3fc18fc059c7baf350",
+   "name": "Clitcoin",
+   "symbol": "CTC",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17670152,
+   "ts": 1796458397,
+   "tx": "0x6c8974689449fb9089c2c410b506efe3319f2e75f9c308cbc7efe1582b5997ce",
+   "pool_id": "0x9ca17ba7141d5ee269c7586e05c650f7d3a02803b5fc0ea38d1cf824a0d310ff",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xd0d852fa0d32c5380943b9738f315895e63de9e5",
+   "name": "Murder Hornets",
+   "symbol": "HORNETS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17669985,
+   "ts": 1796458374,
+   "tx": "0xf74708c313ce4f44d58b43d2d92976f72ea8313ad2fb41a04a85b7316ec264b8",
+   "pool_id": "0x47f0970f67bef74564d258352c6a7779e3df9128c3cceccf9ce363091ebd89d4",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x7de7fea2463ed14f44a5c2fb111a16bfa535e369",
+   "name": "StonkBrokers",
+   "symbol": "STONK",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17669973,
+   "ts": 1796458372,
+   "tx": "0x442905437f2aa579c3ea816b84492ed50f52ca197d0f463516eff1ec44669855",
+   "pool_id": "0x1d0f38e890d3f35209cd6adbce53bf813cfdc4b523a85b0d853c0d3ea5725a3c",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x4620006a0f4daf57922f748b1dad09b14d440565",
+   "name": "Praxis",
+   "symbol": "PRAXIS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17669866,
+   "ts": 1796458357,
+   "tx": "0x8bf804dd9df55a1d8fe04c83d4a1fab7968da47016ed5b6fe186e9a992b1d8a8",
+   "pool_id": "0x0c83092470f04eb29c0ab03e94401deb0059a5ea301bfa6ca968117b64afebb1",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xe3a54986134e38078fcd8883fe21d16f84b5de5c",
+   "name": "Praxis",
+   "symbol": "PRAXIS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17669843,
+   "ts": 1796458354,
+   "tx": "0x415957c77538b9a85092ecffef273affe402419c7720584c565daa692cbd431a",
+   "pool_id": "0x98d8862987eb6cc19e4abe99c8e30b1e0a90bc93ce76447dea5f8c7588885d63",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x5480a51f680d4dd4347fd104b343b5ab436fd535",
+   "name": "Warren Currency",
+   "symbol": "Warren",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17669739,
+   "ts": 1796458340,
+   "tx": "0x9fe4c7fa1d0668955f379418f6bc9ccf730356ee3142ddda251570fc212a1e66",
+   "pool_id": "0xbee5fb8393f5ae0be4d8527370f48cc06a5d16ccb87d5da644bf19f627a84931",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x5413b2577aeb3ca4d2b2f360161d62e010796f1c",
+   "name": "StonkBrokers",
+   "symbol": "STONK",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17669594,
+   "ts": 1796458322,
+   "tx": "0x9c65f2ad1ab9a49bfdd862f999835939228a32d4fdf11c64085064f848a273aa",
+   "pool_id": "0x28336cf6cd6bb7d711906620dfe6e60c9f37220aab711f88cd25f179bd2ea7ee",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x370c05214a499ff88a0f5bbc7e8ecc164dcbaea4",
+   "name": "Caor",
+   "symbol": "CAOR",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17669397,
+   "ts": 1796458296,
+   "tx": "0xb7cb3dfaec0d72de82813e91d7e8109d9edb3cd891861f9840e3129e096ca7bc",
+   "pool_id": "0xeaea0d7f39a39cb9e8db3a4e15f0ffe8bfbf25afd37761b4255369223a40b095",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x07eff51eaf20f94b4faf0173412ada7183b6ad59",
+   "name": "Post-Quantum Support Program",
+   "symbol": "PQSP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17669323,
+   "ts": 1796458287,
+   "tx": "0xe1d17df0aa7f74c01d31dfd287142771b91bab85fefa28dfa41b1699e978f0fa",
+   "pool_id": "0xbeb9a654530ac06c53bb2f6bdf220929b7445289c72f5d58add2e840b00aeb17",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xeeb4416200991b5d886d80a3354e7f01e5c18876",
+   "name": "Warren Currency",
+   "symbol": "Warren",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17669153,
+   "ts": 1796458266,
+   "tx": "0x4935fd7704ae247842dd342a1f8661efc24a974f939506ac1a2f6456ef959220",
+   "pool_id": "0x123f950827c1c65e099851894c02cf2e5ea511ab0b0a46303feea8b9631770f1",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xabaa0b8ef4bc3d5aebcfdf00b87e029428391307",
+   "name": "The Metaverse",
+   "symbol": "METAVERSE",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17669149,
+   "ts": 1796458265,
+   "tx": "0xf488b6900253fefad968176f42dee447bcd7819de8d6a69a8cc28452bf25ffcb",
+   "pool_id": "0xe5bea16234cfbebf3a2a7ee922f413f174c5306d05b5dcdddd63db7e6ba6bfaf",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x3c299916655fd5513c8ff70a0c42f838b907a94b",
+   "name": "Mark",
+   "symbol": "Mark",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17668896,
+   "ts": 1796458232,
+   "tx": "0xfa48c867e466e30520c00bc28f4fa3aa4af3049f370fb06dcc285f952e41f1d7",
+   "pool_id": "0x2137faf70ce5c90b834ad541afee3891a2f8b1577129dac2ac3328e11fbc8f3f",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x3fa7ee2a75bde5d8b8f64c5043d9dfdb0da1675f",
+   "name": "Buy Now Pay Later",
+   "symbol": "BNPL",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17668759,
+   "ts": 1796458213,
+   "tx": "0x39533ec29775c019162e48cb227e8f048369fbd9e68111aea4165276bf689ac9",
+   "pool_id": "0x84e29aa2bfeaf48e3dccfbcb4847e3159c48989f9cc18819961e1f0732bf4618",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x7ac03109791e3eaf8ed5e59a247a51a5072883d7",
+   "name": "Loopring",
+   "symbol": "LRC",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17668642,
+   "ts": 1796458197,
+   "tx": "0x9a83b2b09ec83ca1b04fde42060929460175a48045f24d262741d17a3b09b919",
+   "pool_id": "0x0746a59ef36bd0d6579fdbd903f771a30cd6763f8fc183ff4cdcad9d70b609fe",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x83cd5be14074cd4e9e2cff181eb188bc13985872",
+   "name": "Quantum BNB",
+   "symbol": "qBNB",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17668618,
+   "ts": 1796458194,
+   "tx": "0x395e8f3b733a86e489133e61bc6ae44063ef5273cede01c2ac019f36f8bd5912",
+   "pool_id": "0x64fa1af162a7b3e3cade96ad93d7eda739c023d404dca016c42b9a20d3496c3b",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xf7d8cba0f6c854510a60a8f805b7e366faf94d31",
+   "name": "Quantmas",
+   "symbol": "QUANTMAS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17668592,
+   "ts": 1796458190,
+   "tx": "0x0651f7d9c17b4e10c68f27434197e37cfcc2956240e36c8fac407f408c0f50e4",
+   "pool_id": "0x55ecdc4418664995fbdb6e7a6ac09a36301ca45571ed2b75121374885633c181",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x5615f8ad76c65145ff838a1657e1b93699c27e13",
+   "name": "\u643a\u624b\u63d0\u5347\u5b89\u5168\u6027",
+   "symbol": "\u643a\u624b",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17668499,
+   "ts": 1796458178,
+   "tx": "0x1e4055f09094518076d2a83e1410afcec5b1056398ce71342f93b19db483fe7c",
+   "pool_id": "0x7bf34f42d6863869bf73d3e9279f0179d2bdde4f196e5e5cdf5a59aaf3490a58",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xd338c5a4f29fa049960e2067734af63b6e9df2c2",
+   "name": "Quantus",
+   "symbol": "QTC",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17668390,
+   "ts": 1796458160,
+   "tx": "0xdd093e9be5c3655782d1386791fb2e3509ad3a501f4251b0df81e41733b14b5f",
+   "pool_id": "0x0e9d518853501aeb4c5bc12aa0183f4cd930b321e4b38e451398085506838d98",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x459dd99e967d9f83eaf624f7d947b7175b799777",
+   "name": "Rentcoin",
+   "symbol": "RENT",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17668112,
+   "ts": 1796458123,
+   "tx": "0xb40218a7cd6a7c7dc2cfe6a11ec8f534b810dab861191d7c456582bdf993ff67",
+   "pool_id": "0x87f4a602b376dcfc2bc22672d1af574edc868c57e6481ad219eea6549ab57400",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0xdc54cfcd8e6e97dda8b26780a387812f8bc3788b",
+   "name": "StonkBrokers",
+   "symbol": "STONK",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17668091,
+   "ts": 1796458120,
+   "tx": "0x77ae497af084dbdcfaf4ce30a5e90b61a9fa6b8bd3d4fa8c9ec285f210ff1ddf",
+   "pool_id": "0x20c8c57db8a9bba5a58d265b4b10d86be08fbc1d8b87325a9498c7f952f6674c",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x4d1c7f663f1573dc6438215f13964433db003b80",
+   "name": "Loopring",
+   "symbol": "LRC",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17668028,
+   "ts": 1796458112,
+   "tx": "0xf10d039b8051b442eda8412b83722ea09e958a8bb9ab4cda1bdaea5a67b26b24",
+   "pool_id": "0x0f63b411c640276ed43eda3a27751ab804f0352a3d166f0ed9ded50a4a9a099f",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x80eb85aece12e95f05526392ab306af4bac237f0",
+   "name": "Rentcoin",
+   "symbol": "RENT",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17667786,
+   "ts": 1796458080,
+   "tx": "0xb9b76e4665cca23b2e5b6d695a6153277fbb7b9eb63b5e0581d5f1fdb7e80d98",
+   "pool_id": "0x48c243e86882d3ac0833cf1744af22b9d898015a0650d85276bcbe4b5944ad91",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xe5b9a1855fa1394fe37aeb8e682eadf8d9ea7777",
+   "name": "HyperMomentum",
+   "symbol": "HMT",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17667522,
+   "ts": 1796458043,
+   "tx": "0xff8a877a84e99b78c74b3fd0b662b9a978e7f736069c3ddc5645d04f75c4cc11",
+   "pool_id": "0xa67545644c60a8cbc0491c259102701694f47164efe6d08b9a52136373c928d0",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x0322279d670b17d12c46a5c3437aa112d5e81137",
+   "name": "QBIT",
+   "symbol": "QBIT",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17667517,
+   "ts": 1796458042,
+   "tx": "0xf2ce5a675384c7e372b8b3bc03ff5319dced118522134cbb63528462d2b98b54",
+   "pool_id": "0xcd48903c6814cd1ac896c9ea12c9168437a3ba65163e73436d5e7581f0e52532",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x874e5b29b7bfdac2498e49728ab00d6c4cd5f751",
+   "name": "Wren agent app",
+   "symbol": "WREN",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17667428,
+   "ts": 1796458028,
+   "tx": "0xa7418d7fc4018d9a5267c775ac4964fd96454b11f03114586972e4ce5276c23f",
+   "pool_id": "0x158cb3d076826077056db3bb139020147afe32c7dc7368cb094c7d23aeaafa85",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xb9ab3ec41a96021596475ed38f3da8d80b32ac06",
+   "name": "StonkBrokers",
+   "symbol": "STONK",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17667426,
+   "ts": 1796458027,
+   "tx": "0x1f6c8201fc20475db1fbb1f57ae5c3474bca74c4caba46c3d719f7513b25e015",
+   "pool_id": "0xeb60e04869c001599c77d0454cedc0ac2e6a46c2838860fa7d51d7a981772aea",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x158e6f11ed97bd2631cfd4219c532651b23184ba",
+   "name": "Ballast",
+   "symbol": "BALLAST",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17667426,
+   "ts": 1796458027,
+   "tx": "0xb9ed6f46b5f272ba00a82afb15ac23da87f754a2382761961cce7f94c422d773",
+   "pool_id": "0x8331d13222ab28652e0ecb701aa165a0dd29322c40ed30963bced58a763b4d07",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x417031d893abf9732591c2cbe8dde1167ddf9da0",
+   "name": "80085",
+   "symbol": "80085",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17667336,
+   "ts": 1796458012,
+   "tx": "0xbd68c678255e3bad05d06d2f9fca42ff8a9803ab6f45e3d40bd871d3312b61c6",
+   "pool_id": "0x87cf0f4fdbf6602b5cdc917427905501c1774e69ad4867ed5d380d9128f32b9f",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xd3a4a0f5c75c6d0bc9469be10ff3c499c9b718f6",
+   "name": "Warren Currency",
+   "symbol": "Warren",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17666928,
+   "ts": 1796457952,
+   "tx": "0x1b163b661adb194227fa1094fe14566fd1efd08dea31d326bdf227ec17f4cc5b",
+   "pool_id": "0x86116b2760338b717109cc528f089799beb30250467aae667692a14615100719",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x4c4e77c018792e999b19c628b58677c110abf4f3",
+   "name": "Aethir",
+   "symbol": "Aethir",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17666910,
+   "ts": 1796457950,
+   "tx": "0xad1d36a3471fd5479350b8c12c6267dabe264f56951a1a41d9b4ae1782e42dba",
+   "pool_id": "0x243ecd5f3343106da3d28eb83d134b975140860c0a4c7cfe7ba06cff5b049a03",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x1c5350edfc03b9055fcb16f5c5a978cabbbb7777",
+   "name": "StonkBrokers",
+   "symbol": "STONK",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17666780,
+   "ts": 1796457933,
+   "tx": "0xf54a10cf83337186c0c06297c19cfe76cb251d59b36e8fd77e799f54780575dc",
+   "pool_id": "0x6b41e7db1b880627815780036185992ce6be9539bbffd5ff1769c9fbd9fb9c21",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x2b42d3e4b2c76528a75cd2393bc1934e1efa2791",
+   "name": "Tok-Edge",
+   "symbol": "TOKEDGE",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17666763,
+   "ts": 1796457930,
+   "tx": "0x0ad68609f6eab4df1a9cbb664641797309b6bd017540db815c1f525aa6455dfc",
+   "pool_id": "0xaae731bf52a1f426c2b1d2aca71a740aa01aeb5e081c4229066bc9bcc596e08b",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x0d3fc053ba741b9b4eae2c2f48c1c76be79ff4b0",
+   "name": "Cyber Rat",
+   "symbol": "CyberRat",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17666731,
+   "ts": 1796457926,
+   "tx": "0x60c59eaeb3327d34faec45a3f7a9114ebb9e7c2b2d4f0c00071fa474cb72ff38",
+   "pool_id": "0x9d1fd2ca8bc782e9df0f211a2e3e9e5b1217edf15e7ebf30d59b7565c5156f8a",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xe0993c88967ec9c201ce0371c5f64bdc10843aa5",
+   "name": "Aethir",
+   "symbol": "Aethir",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17666650,
+   "ts": 1796457913,
+   "tx": "0xb57e8b285788a3a0a943b382b503953147a97841358ebb7029f1c17d9a0320a0",
+   "pool_id": "0xdbdab6815a809d9daa7e958805ebb8767537010257e331fec2d38a68519b0f9a",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xb05bc9a18f0d8f2d669d364ef57768b5caf5b0d1",
+   "name": "fides",
+   "symbol": "FIDES",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17666597,
+   "ts": 1796457906,
+   "tx": "0xc5361fc2a1f085b41b79668faf13a25cbf657d4ff008a0958f4d28e109504ddd",
+   "pool_id": "0x1ae2c765850f1ad8d0514c17966f8d0d17fab33bfce9cbedff38e44d2a9eacd0",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xacb3066f60d0013c8c0276ae56db8479b19373de",
+   "name": "P=BQP",
+   "symbol": "PBQP",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17666344,
+   "ts": 1796457868,
+   "tx": "0x60134aa932ff475fa8f7a240762f88983b60b94cb1f69c33ffdd9983d9dff934",
+   "pool_id": "0x3e6b0f68d4f293f1906f8533ab8026a8c46f594674a145d19cb4d307101d8fc1",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x696fb4c209dfe814b4373faa791b0d40339b7777",
+   "name": "StonkBrokers",
+   "symbol": "STONK",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17666288,
+   "ts": 1796457860,
+   "tx": "0xa2a4771a23af2fa335dcae2ad8087d8a5b137a799f1aca8a13e14fa2c22e5c8b",
+   "pool_id": "0x31a524ecbe934f30d9f5fbf082e810dffce2a19a65bde63e67028110497c47a5",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x19eb1c380585ae165f3baaafbb052443592abdf7",
+   "name": "Ever cognition",
+   "symbol": "ECOGNI",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17666212,
+   "ts": 1796457850,
+   "tx": "0x7adda878866712a8eb7a115697a6a327cb846592f0eb9e546b744d9b69de0f1e",
+   "pool_id": "0x240126c4c60dec8a729fbabbf65350d5620298eb16353f804b880a7c89a15706",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x5986ae73d0c3c5b6e22bee0f6cf948b5626f7c87",
+   "name": "Warren Currency",
+   "symbol": "Warren",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17666105,
+   "ts": 1796457836,
+   "tx": "0xa193cd519fd8d355bc4e690ab4cea4b92554e216a98697d485f25fdc060f1625",
+   "pool_id": "0x23248cccbc56d4e5f6d9a880c6f62f979f06ea64043d57d589f01553b9abb57a",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x64ccf3ad85e7fc7f20073c2eb801b25d2442f305",
+   "name": "curlnut",
+   "symbol": "curlnut",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17665842,
+   "ts": 1796457804,
+   "tx": "0x918bb2be6edfa87d41ccc203ed67d99e30dbb9e73208c0ebe86e809ee2ea751b",
+   "pool_id": "0xb7353f9fb66f6063ee8e435fa5853562d019fc7621f81f165765114616f643ea",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x1b858c1ca2466d1f4e06d1a804693a65cf2f3be9",
+   "name": "\u6311\u6218\u5168\u7f51\u6700\u5f3a\u96ea\u7403\u673a\u5236",
+   "symbol": "\u96ea\u7403\u81ea\u62c92027",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17665828,
+   "ts": 1796457803,
+   "tx": "0x08f0577d79bd23b5652620487db680f736899002e045d78706819fdb9912e618",
+   "pool_id": "0xcf5b7fba25187537ae79c6c01f7f6abad46eb282231dfb5f9885f8a859a3b3cf",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x68f4d357a640cd701751df6ce0ea63aa8c22ae5f",
+   "name": "QuantumMine",
+   "symbol": "qMine",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17665784,
+   "ts": 1796457797,
+   "tx": "0x57be1b74d14a99e9f4a561f99b4eeb2319c06333e3b55423818b21503ba36367",
+   "pool_id": "0x750ce051abbda12deac877af13412b79c2009bd4c5102d101732e10b4ffce856",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xf177e2fbecefe6af4261165dbace72f9c38f4eab",
+   "name": "BTW",
+   "symbol": "BTW",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17665766,
+   "ts": 1796457794,
+   "tx": "0xcad005836c83cea282cc4f02f998491636b181707f5551da9eb772455a351f10",
+   "pool_id": "0x4688375eb1016e6906c85c02bc246fa22db3fe35eb763b99ca42398f31790290",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x3a9800d62bce6b83b5c7e7e3deb9e8aab2b67460",
+   "name": "Anonymous Cat",
+   "symbol": "ANONCAT",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17665732,
+   "ts": 1796457790,
+   "tx": "0x882645f23407542f305f5a7d5f9afec4235c332645c98eabff19eb5c1c0d625d",
+   "pool_id": "0xa0e44cd1bfe75a336b2b6289a26c12bc81ec5eed0789439719913bd2ea38a807",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xc889672af5a01291ab8ddb3813e0f45483c918b6",
+   "name": "\u751f\u59dc",
+   "symbol": "\u751f\u59dc",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17665729,
+   "ts": 1796457790,
+   "tx": "0xe83b55e543fea000b5f23f4452b23f21f066b26a4a59beea1f85da362d33c8ad",
+   "pool_id": "0x4d10c0c9c80efb35cd859944a309fe77eb41e21817d01310685bd20e06cca1ee",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x7299cbc75a2c303bbfc786a279118d3a6f16e7ad",
+   "name": "METAVOSA",
+   "symbol": "METAVOSA",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17665563,
+   "ts": 1796457769,
+   "tx": "0x270f5d7f594077b1360159aac91022fa614fc18d1789a31a23dd9d248e5eb0df",
+   "pool_id": "0x220d992b094c50aa54706bce3236b38440ca37c13601985472600e60376bf93d",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x54439c2a98239830fac9930ae4ab903d21359e9c",
+   "name": "Aethir",
+   "symbol": "Aethir",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17665395,
+   "ts": 1796457745,
+   "tx": "0x51ebdb5e8c5ae530c5ec0d6e2ec88aa82dbfed0f58d18cc26ad4a8b813de1d9d",
+   "pool_id": "0x64a8483e224ee9722aebfc85fe9d1bc98117be765a1656eddb3a0381d6fdc990",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xdf96ffd07a65096c3df5cd2b610ed025251fbced",
+   "name": "Fordo Shirker",
+   "symbol": "FRDS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17665317,
+   "ts": 1796457734,
+   "tx": "0xf7e5094f99f225b87ebe612958c2a024a0bbdfe1cc53dc1ccc3a1881cf52d38c",
+   "pool_id": "0xcae5e1c6f449b0eeb3a7a74280680c1b653535b0e1b6fa72d53faa9095f51325",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x86a88ed57467e14d823ee346c7f9c3e30f560a80",
+   "name": "Beliefcoin",
+   "symbol": "BELIEF",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17665313,
+   "ts": 1796457734,
+   "tx": "0x95f27a911a8b48d7b253e5b65e237da746b8d37fe3172b977066b1a34704bdcd",
+   "pool_id": "0x1069cf7b6d7e2d3d1a9b534aacab000a839421487c4fd5328b011a4963681d7e",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xc95a656fb13335cdc5502a6e8a01df5e75e0c68e",
+   "name": "Universal High Income",
+   "symbol": "UHI",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17665292,
+   "ts": 1796457731,
+   "tx": "0xf1a6140e67b54f43f40ed048b2d0c55b027076f8ceeca16196f759b3df8144b3",
+   "pool_id": "0x319d28e64fa8478ddacf7ccc68b013b4d486ae2a09268fc1a01b751c489451e0",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x9af4154d3cd52e82932d82da4164fb7d1260c81b",
+   "name": "Aethir",
+   "symbol": "Aethir",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17664935,
+   "ts": 1796457685,
+   "tx": "0x3834a387ca6ee4367e2e3d1ec5269864da233024ae7d13ec0441a4b8623447e8",
+   "pool_id": "0x492ebed96e67b3b8eae530ab87fa57c6ca6c9f1386edfd9ed5f621c3f255b19e",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xc0bffa08983cc25700111709ea379ce927b51777",
+   "name": "D33P",
+   "symbol": "D33P",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17664857,
+   "ts": 1796457673,
+   "tx": "0xeb351b5fa7f44152523b7b1a014e6c4677932abbbdc4cac0f6d086e581d30cc8",
+   "pool_id": "0x8af81db855a9dc8c00482ddde2a35a5fb80a25c8837ce7e41170fb9476ea6d4f",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0xcf7c036458c69cfdcef2789c351b75241d87c979",
+   "name": "Yearn",
+   "symbol": "YFI",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17664778,
+   "ts": 1796457662,
+   "tx": "0x339e6180fcb86c6d5eca28a8f9b977a9781bb24a3b4ba2f551599c915be2f671",
+   "pool_id": "0xb68149f43fc8a6ae73c01373e2e7d666e8c2a4772eba34326ad8e077cac112a2",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xdb8c17c7757c264453c21dc8194b737921012fb8",
+   "name": "Keryx Labs",
+   "symbol": "KERYX",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17664725,
+   "ts": 1796457655,
+   "tx": "0x56d1830aea442ecd32cc5857c744b881d406b4c81df9888b0eed300418bc5146",
+   "pool_id": "0xd043270b6f9576a008368afc22aae9fa9fa7343c740e38696e016741f8147470",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xa27fbd207fc7751b9fe0d93ba4549cf867e1f446",
+   "name": "\u8fd9\u53ea\u662f\u4e2a\u5f00\u59cb",
+   "symbol": "\u8fd9\u53ea\u662f\u4e2a\u5f00\u59cb",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17664635,
+   "ts": 1796457640,
+   "tx": "0xdc364e95e30aa0600e073568c36288a637aee90302c9e4839ba8b1445e8343a0",
+   "pool_id": "0xe29e6cee5fc82f229f9b387e0bad492f614aad60356e6f440ed6a11f26e4a0f0",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x7dc42fe6a99a8665759d84797d4fbaf2f41a1255",
+   "name": "Warren Currency",
+   "symbol": "Warren",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17664624,
+   "ts": 1796457639,
+   "tx": "0x25bfb866a6df2ab8209b58dc0efe09edea21fa9a48144ece8086218d01c948a8",
+   "pool_id": "0x879bc74a7071544c34b9fc5c201c75a1210f46f843cea5281d5554c654449e32",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x25ae8476be5e44f0e4b2f31fa4c95ce9ff4ebfb3",
+   "name": "P\u2261N1S",
+   "symbol": "PNS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17664583,
+   "ts": 1796457633,
+   "tx": "0x4465cfe4974f77fdf61fd54c30c06fb80c82b042943b7075c85b8596c3a3df82",
+   "pool_id": "0xd965ee39d8de2f20b30643d6dacad01887f08e4089b49714c41814ce7991bc08",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x6ac38b78e3c84d83e7d9166e48f74e784a56dc26",
+   "name": "Ballast",
+   "symbol": "BALLAST",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17664269,
+   "ts": 1796457590,
+   "tx": "0xc10b8831004e03c62f8624c79634dbdd2b6caffe72597a5b4ac97f9bf464ae90",
+   "pool_id": "0xbf15a965fdbf9cf40bbd55e2de01220bc4da4622e3629bf253538ae2af9413ca",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xbece1a6f60cddd37092128bc0848305da6b60f4a",
+   "name": "StonkBrokers",
+   "symbol": "STONK",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17664219,
+   "ts": 1796457582,
+   "tx": "0xa784a53d0c846dbcfe81bc6cc48dd51d0067cee0afbbb8796a3a96aa51b79810",
+   "pool_id": "0x8ae29898eced4a4bad1f02c28243395d0d6698030fd4d5ec1a728eb9b9a78ed7",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x619418a97455f0c23300a6f6ada56b148c2c90c2",
+   "name": "Warren Currency",
+   "symbol": "Warren",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17664153,
+   "ts": 1796457572,
+   "tx": "0x9bc9f503794e3e6f48346580f5dd44613a7503ca0db6e75d57627e70f3d4b5de",
+   "pool_id": "0x0751dbdcc2ef94a952ea893da404517dfe716b98ee78de26e0435eee773b70c9",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xaf39e26019f53789f4f38148896c96da7a975b2d",
+   "name": "Quantus",
+   "symbol": "QTC",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17664148,
+   "ts": 1796457571,
+   "tx": "0x0859bb81ecbd26389702e8b806ba8700140110c9bf77b057274dae0f5c120e35",
+   "pool_id": "0xc1e3dd8bf5c2170652ecfaf2c9d802436f07bba8efc6b45620686adcd104756f",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x7bc62cb5a5059a092434e1c0de6840ea93d44d7c",
+   "name": "big if true",
+   "symbol": "BIG",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17664070,
+   "ts": 1796457554,
+   "tx": "0x5ce7fd0c0a99fd1a8aad1b8d42d5b8717d3d7f52ed88a51c3f3f01597271c7ec",
+   "pool_id": "0x4ff7b9d33d55b8abdedd9854a9013f1b7450075e06ebd6480ccfe94ffce6bfd6",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x43aaac0b0b9ad536f29d5ce3c20042aa49b98ea1",
+   "name": "Aethir",
+   "symbol": "Aethir",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17663951,
+   "ts": 1796457532,
+   "tx": "0x3ddcb7680e737f4bad68ddb1a256a2a26bda48c024f7be02fcc569c1e462102f",
+   "pool_id": "0x76df664fd429a44995b360921c55fe5ed9dbbe487bd2b4d41190d4bd254fd410",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x54666a057992c4f6e9f18442bf59a7895189afbb",
+   "name": "TRACE",
+   "symbol": "TRACE",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17663900,
+   "ts": 1796457519,
+   "tx": "0x3bc2c7181c27b93708c51f00123793d9da66080da270273ec9479dec6093ea0f",
+   "pool_id": "0x8ce9227ddbb040cb3c9130925c8234fb42ad9f02862443962e90de800af814a1",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x36424c04153dc655ea0799ecf73ab974a3474f7e",
+   "name": "Axie Infinity",
+   "symbol": "AXS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17663884,
+   "ts": 1796457517,
+   "tx": "0x6211ea3bd2cd28883377d69f78d57c2e3a72f1a076876de9a719708378080d60",
+   "pool_id": "0xb49ab67222b3b2fe091026b1467753c9d830acfce3767fafe6072d0ea8ab9fb1",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x3273b6d34932bd68320803f4975de184e119f898",
+   "name": "Elysium signal",
+   "symbol": "ESIGNAL",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17663803,
+   "ts": 1796457502,
+   "tx": "0xd7900c5f29bf4ffd38e02da88f821aaa87c08ee168ee6da34afe98a0cc7b7274",
+   "pool_id": "0x0edb3806e10dd48babc957aa2ccd6e41048200e20292998c668ce6f6b70cdd94",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0x4ea92989f96621d9ce5b232a831b054a87341a23",
+   "name": "Quantlana",
+   "symbol": "QUANTLANA",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17663761,
+   "ts": 1796457495,
+   "tx": "0x1991f3908f4844b8374c05f813a5f7fa964e84316fb3b3159d2352d08caf7e23",
+   "pool_id": "0x7eae85e428d2845badb98e58831783c43e75a5251d16aba35aa23dc27082032e",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xedfe2ed8566cd2f7a00387a54665b63dd0cbf67d",
+   "name": "METAVOSA",
+   "symbol": "METAVOSA",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17663686,
+   "ts": 1796457484,
+   "tx": "0x85e3992be715d28d6bfcd0833e06017fa7c3c8235beba5a5d060c2e387ce30b2",
+   "pool_id": "0xb8c49cce827c058f2b41a54fb61214c473ef8dabaef94e2fec8e02d34b310027",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xc4a5ec990ed7c151e907f5e3baff53de6a1312c7",
+   "name": "SENDMAS",
+   "symbol": "SENDMAS",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Montra",
+   "block": 17663607,
+   "ts": 1796457473,
+   "tx": "0x227b6647ea9972328a64d94514e5c4601da2e583921aa0128ff60254e80caf8b",
+   "pool_id": "0xccd6cda9940283a36f3e54480b0af9c2ee15d6ad4f51fd355e6bf25e46be3a6b",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  },
+  {
+   "token": "0xed734b6c582c01184cf7556dbbdd85df35a27777",
+   "name": "Hashward",
+   "symbol": "HASHWARD",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Independent",
+   "block": 17663543,
+   "ts": 1796457463,
+   "tx": "0xdf8b28a378236e5a6d567234a102469609ae8fff812aac9b55418c4fc1a6b938",
+   "pool_id": "0xcad62e22590fb53f4823d7307c4727e9d515263328e69940ce4ea68dcd0a192c",
+   "checks": {
+    "known_launchpad": false,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 80
+  },
+  {
+   "token": "0x0c2ab6fdccd562b31b12ee9a7897dc3a41f7bde7",
+   "name": "StonkBrokers",
+   "symbol": "STONK",
+   "decimals": 18,
+   "supply": 1000000000.0,
+   "launchpad": "Eleos",
+   "block": 17663465,
+   "ts": 1796457453,
+   "tx": "0xb09035784854ffd0bd4cf80c9be914dd2cea7d60a5a19ba1e730ea700554f064",
+   "pool_id": "0x565bdf863d0c4130eef30f066e8758d2abb56987e3e4290445539ec21bab584e",
+   "checks": {
+    "known_launchpad": true,
+    "metadata_readable": true,
+    "supply_sane": true
+   },
+   "score": 100
+  }
+ ]
+};
+    </script>
+    <script>
+      (function () {
+        var EXPLORER = "https://elysium.kinetiq.xyz";
+        var RPC_URL = "https://rpc.elysium.kinetiq.xyz";
+        var INIT_TOPIC = "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438";
+        var MANAGERS = [
+          { address: "0xe2e105d3f7209a9da11f83ccf3e7398a753823f1", eleos: false },
+          { address: "0x5c54a7293d96b11a29a0256ee8dfdbc3059637da", eleos: true }
+        ];
+        var HOOK_PAD = {
+          "0x6b1216a40b65c83e9c9e18a562c446697b8cf8ec": "Montra",
+          "0xe0def4221b9840a610d4e7d55812a79a6431a8ec": "Ascend",
+          "0x8680965555dcea2a4c0ed3a29e59a8aa424e6acc": "Eleos"
+        };
+        var ELEOS_MANAGER = "0x5c54a7293d96b11a29a0256ee8dfdbc3059637da";
+        var EXCLUDED_SYMBOLS = { HYPE: 1, WHYPE: 1, USDC: 1, USDT: 1, WETH: 1, ETH: 1 };
+        var SEL = { name: "0x06fdde03", symbol: "0x95d89b41", decimals: "0x313ce567", totalSupply: "0x18160ddd" };
+        var PADS = ["Montra", "Eleos", "Ascend", "Independent"];
+
+        var launches = (DATA.launches || []).slice().sort(function (a, b) {
+          return (b.block - a.block) || (b.ts - a.ts);
+        });
+        var genAt = DATA.generated_at || 0;
+        var state = { pad: "All", min: 0, verified: false, q: "" };
+        var isLive = false;
+        var liveHead = DATA.chain_block || 0;
+        var lastScanned = DATA.chain_block || 0;
+        var lastLiveAt = 0;
+        var pollStarted = false;
+        var retryTimer = null;
+
+        function fmtNum(n) { return Number(n).toLocaleString("en-US"); }
+        function fmtDateTime(ts) {
+          try {
+            return new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true }).format(new Date(ts * 1000)) + " IST";
+          } catch (e) { return new Date(ts * 1000).toUTCString(); }
+        }
+        function fmtSupply(s) {
+          if (s == null || isNaN(s)) return "—";
+          var abs = Math.abs(s);
+          function trim(x) { return (Math.round(x * 100) / 100).toString(); }
+          if (abs >= 1e12) return trim(s / 1e12) + "T";
+          if (abs >= 1e9) return trim(s / 1e9) + "B";
+          if (abs >= 1e6) return trim(s / 1e6) + "M";
+          if (abs >= 1e3) return trim(s / 1e3) + "K";
+          return String(s);
+        }
+        function refNow() {
+          var now = Math.floor(Date.now() / 1000);
+          var newest = launches.length ? (launches[0].ts || 0) : 0;
+          return Math.max(now, genAt, newest);
+        }
+        function fmtAge(ts) {
+          var d = Math.max(0, refNow() - ts);
+          if (d < 45) return "just now";
+          if (d < 3600) return Math.max(1, Math.round(d / 60)) + "m ago";
+          if (d < 86400) return Math.round(d / 3600) + "h ago";
+          return Math.round(d / 86400) + "d ago";
+        }
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        var ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+        var ICON_NO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+        var ICON_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>';
+
+        var blockEl = document.getElementById("blockHeight");
+        var pillEl = document.getElementById("chainPill");
+        var liveStatusEl = document.getElementById("liveStatus");
+        var snapshotLineEl = document.getElementById("snapshotLine");
+        var listEl = document.getElementById("list");
+        var countEl = document.getElementById("countLine");
+        var emptyEl = document.getElementById("emptyState");
+        var chipsEl = document.getElementById("padChips");
+
+        blockEl.textContent = fmtNum(DATA.chain_block || 0);
+        document.getElementById("snapWhen").textContent = fmtDateTime(genAt);
+        document.getElementById("snapBlocks").textContent = fmtNum(DATA.scanned_from || 0) + " – " + fmtNum(DATA.chain_block || 0);
+        document.getElementById("snapCount").textContent = fmtNum(launches.length);
+        document.getElementById("footSnap").textContent = "Snapshot: " + fmtDateTime(genAt) + " · Blocks " + fmtNum(DATA.scanned_from || 0) + "–" + fmtNum(DATA.chain_block || 0);
+
+        function stat(n, cls, lbl, sub) {
+          return '<div class="stat"><div class="num ' + cls + '">' + fmtNum(n) + '</div><div class="lbl">' + lbl + '</div><div class="sub">' + sub + '</div></div>';
+        }
+        function renderStatsAndChips() {
+          var genuine = launches.filter(function (l) { return l.score === 100; }).length;
+          var flagged = launches.length - genuine;
+          var padCounts = {};
+          launches.forEach(function (l) { padCounts[l.launchpad] = (padCounts[l.launchpad] || 0) + 1; });
+          document.getElementById("stats").innerHTML =
+            stat(launches.length, "", isLive ? "Launches live on chain" : "Launches in snapshot", "Every pool created in the scanned blocks") +
+            stat(genuine, "teal", "Passed every check", "Score 100 — all three checks green") +
+            stat(flagged, "amber", "Flagged launches", "Score below 100 — at least one check failed") +
+            stat(PADS.length, "", "Launchpads tracked", "Montra · Eleos · Ascend · Independent");
+          var chipDefs = [{ name: "All", n: launches.length }].concat(PADS.map(function (p) { return { name: p, n: padCounts[p] || 0 }; }));
+          chipsEl.innerHTML = chipDefs.map(function (c) {
+            return '<button type="button" class="chip" data-pad="' + esc(c.name) + '" aria-pressed="' + String(c.name === state.pad) + '">' + esc(c.name) + '<span class="n">' + c.n + '</span></button>';
+          }).join("");
+        }
+        chipsEl.addEventListener("click", function (e) {
+          var btn = e.target.closest(".chip"); if (!btn) return;
+          state.pad = btn.getAttribute("data-pad");
+          Array.prototype.forEach.call(chipsEl.querySelectorAll(".chip"), function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          render();
+        });
+
+        var qEl = document.getElementById("q");
+        qEl.addEventListener("input", function () { state.q = qEl.value.trim().toLowerCase(); render(); });
+        var slider = document.getElementById("minScore"), out = document.getElementById("minScoreOut");
+        slider.addEventListener("input", function () { state.min = Number(slider.value); out.textContent = slider.value; render(); });
+        var toggle = document.getElementById("verifiedToggle");
+        toggle.addEventListener("click", function () {
+          state.verified = !state.verified;
+          toggle.setAttribute("aria-pressed", String(state.verified));
+          render();
+        });
+
+        function mcChip(pass, label) {
+          return '<span class="mc ' + (pass ? "pass" : "fail") + '">' + (pass ? ICON_OK : ICON_NO) + esc(label) + "</span>";
+        }
+        function ring(score) {
+          var C = 2 * Math.PI * 21;
+          var frac = Math.max(0, Math.min(100, score)) / 100;
+          var col = score >= 100 ? "#2ee6a8" : (score >= 60 ? "#ffb454" : "#ff7070");
+          return '<div class="ring" role="img" aria-label="Score ' + score + ' out of 100">' +
+            '<svg width="52" height="52" viewBox="0 0 52 52">' +
+            '<circle cx="26" cy="26" r="21" fill="none" stroke="#1c2c47" stroke-width="5"/>' +
+            '<circle cx="26" cy="26" r="21" fill="none" stroke="' + col + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (C * frac).toFixed(1) + ' ' + C.toFixed(1) + '"/>' +
+            '</svg><span class="val" style="color:' + col + '">' + score + "</span></div>";
+        }
+
+        function rowHTML(l) {
+          var c = l.checks || {};
+          var checks =
+            mcChip(!!c.known_launchpad, "Launchpad") +
+            mcChip(!!c.metadata_readable, "Readable") +
+            mcChip(!!c.supply_sane, "Supply");
+          var addr = esc(l.token);
+          var detail =
+            '<div class="detail" aria-hidden="true"><div class="d-grid">' +
+            '<div class="d-item"><div class="k">Contract address</div><div class="addr-row"><span class="v mono">' + addr + '</span><button type="button" class="copy-btn" data-copy="' + addr + '">Copy</button></div></div>' +
+            '<div class="d-item"><div class="k">Pool ID</div><div class="v mono">' + esc(l.pool_id || "—") + "</div></div>" +
+            '<div class="d-item"><div class="k">Launch transaction</div><a class="ext-link" href="' + EXPLORER + "/tx/" + esc(l.tx) + '" target="_blank" rel="noopener">View on explorer ' + ICON_EXT + '</a><div class="v mono">' + esc(l.tx) + "</div></div>" +
+            '<div class="d-item"><div class="k">Token page</div><a class="ext-link" href="' + EXPLORER + "/token/" + addr + '" target="_blank" rel="noopener">Open token page ' + ICON_EXT + "</a></div>" +
+            '<div class="d-item"><div class="k">Block</div><div class="v mono">' + fmtNum(l.block) + "</div></div>" +
+            '<div class="d-item"><div class="k">Launched at</div><div class="v">' + fmtDateTime(l.ts) + "</div></div>" +
+            '<div class="d-item"><div class="k">Total supply</div><div class="v mono">' + (l.supply == null ? "—" : fmtNum(Math.round(l.supply * 100) / 100)) + " " + esc(l.symbol || "") + " · " + esc(l.decimals) + " decimals</div></div>" +
+            '<div class="d-item"><div class="k">Score breakdown</div><div class="v">40 base ' +
+              (c.known_launchpad ? "+ 20 launchpad " : "") + (c.metadata_readable ? "+ 20 readable " : "") + (c.supply_sane ? "+ 20 supply" : "") +
+              ' = <b>' + l.score + " / 100</b></div></div>" +
+            "</div></div>";
+          return '<article class="row">' +
+            '<button type="button" class="row-main" aria-expanded="false">' +
+              '<span class="ident"><span class="nm">' + esc(l.name || "(unnamed)") + '</span><br><span class="sym">$' + esc(l.symbol || "?") + "</span></span>" +
+              '<span class="meta-line">' +
+                '<span class="pad-badge pad-' + esc(l.launchpad) + '"><i></i>' + esc(l.launchpad) + "</span>" +
+                '<span class="age" data-ts="' + l.ts + '">' + fmtAge(l.ts) + "</span>" +
+                '<span class="supply">' + fmtSupply(l.supply) + " supply</span>" +
+              "</span>" +
+              '<span class="mini-checks">' + checks + "</span>" +
+              ring(l.score) +
+              '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>' +
+            "</button>" + detail + "</article>";
+        }
+
+        function render() {
+          var rows = launches.filter(function (l) {
+            if (state.pad !== "All" && l.launchpad !== state.pad) return false;
+            if (state.verified && l.score !== 100) return false;
+            if (l.score < state.min) return false;
+            if (state.q) {
+              var hay = ((l.name || "") + " " + (l.symbol || "") + " " + (l.token || "")).toLowerCase();
+              if (hay.indexOf(state.q) === -1) return false;
+            }
+            return true;
+          });
+          listEl.innerHTML = rows.map(rowHTML).join("");
+          emptyEl.hidden = rows.length > 0;
+          countEl.innerHTML = "Showing <b>" + rows.length + "</b> of <b>" + launches.length + "</b> launches" +
+            (state.verified ? " · verified only" : "") + (state.pad !== "All" ? " · " + esc(state.pad) : "") +
+            (state.min > 0 ? " · score ≥ " + state.min : "");
+        }
+
+        listEl.addEventListener("click", function (e) {
+          var copyBtn = e.target.closest(".copy-btn");
+          if (copyBtn) {
+            e.stopPropagation();
+            var text = copyBtn.getAttribute("data-copy");
+            function done() {
+              copyBtn.textContent = "Copied";
+              copyBtn.classList.add("done");
+              setTimeout(function () { copyBtn.textContent = "Copy"; copyBtn.classList.remove("done"); }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, done);
+            } else { done(); }
+            return;
+          }
+          var main = e.target.closest(".row-main");
+          if (!main) return;
+          var row = main.closest(".row");
+          var detail = row.querySelector(".detail");
+          var willOpen = !row.classList.contains("open");
+          row.classList.toggle("open", willOpen);
+          main.setAttribute("aria-expanded", String(willOpen));
+          if (detail) detail.setAttribute("aria-hidden", String(!willOpen));
+        });
+
+        function refreshAges() {
+          Array.prototype.forEach.call(listEl.querySelectorAll(".age[data-ts]"), function (el) {
+            el.textContent = fmtAge(Number(el.getAttribute("data-ts")));
+          });
+        }
+
+        /* ================= Live chain layer ================= */
+        var rpcId = 1;
+        function rpcBatchChunk(calls) {
+          var body = calls.map(function (c) {
+            return { jsonrpc: "2.0", id: rpcId++, method: c.method, params: c.params };
+          });
+          var ids = body.map(function (b) { return b.id; });
+          return fetch(RPC_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          }).then(function (resp) {
+            if (!resp.ok) throw new Error("RPC HTTP " + resp.status);
+            return resp.json();
+          }).then(function (json) {
+            var arr = Array.isArray(json) ? json : [json];
+            var byId = {};
+            arr.forEach(function (r) { if (r && r.id != null) byId[r.id] = r; });
+            return ids.map(function (id) {
+              var r = byId[id];
+              if (!r) return { result: null, error: { message: "missing response" } };
+              return { result: (r.result === undefined ? null : r.result), error: r.error || null };
+            });
+          });
+        }
+        function rpcBatch(calls) {
+          var CHUNK = 50;
+          var out = [];
+          var chain = Promise.resolve();
+          for (var i = 0; i < calls.length; i += CHUNK) {
+            (function (slice) {
+              chain = chain.then(function () {
+                return rpcBatchChunk(slice).then(function (res) { out = out.concat(res); });
+              });
+            })(calls.slice(i, i + CHUNK));
+          }
+          return chain.then(function () { return out; });
+        }
+        function rpcSingle(method, params) {
+          return rpcBatch([{ method: method, params: params }]).then(function (res) {
+            if (!res[0] || res[0].error) throw new Error((res[0] && res[0].error && res[0].error.message) || "RPC error");
+            return res[0].result;
+          });
+        }
+        function toHex(n) { return "0x" + n.toString(16); }
+        function hexInt(h) { return parseInt(h, 16); }
+        function addrFromHexPadded(x) { return ("0x" + String(x || "").slice(-40)).toLowerCase(); }
+        function isZeroAddr(a) { return /^0x0+$/.test(a || ""); }
+
+        function decodeString(hex) {
+          if (!hex || hex === "0x") return null;
+          var h = hex.slice(2);
+          try {
+            if (h.length >= 128) {
+              var off = parseInt(h.slice(0, 64), 16);
+              var lenPos = off * 2;
+              var len = parseInt(h.slice(lenPos, lenPos + 64), 16);
+              if (!isNaN(len) && len >= 0 && len <= 512 && h.length >= lenPos + 64 + len * 2) {
+                var byteHex = h.slice(lenPos + 64, lenPos + 64 + len * 2);
+                var bytes = [];
+                for (var i = 0; i < byteHex.length; i += 2) bytes.push(parseInt(byteHex.slice(i, i + 2), 16));
+                var str = "";
+                try { str = new TextDecoder("utf-8").decode(new Uint8Array(bytes)); }
+                catch (e2) { str = bytes.map(function (b) { return String.fromCharCode(b); }).join(""); }
+                while (str.length && str.charCodeAt(str.length - 1) === 0) str = str.slice(0, -1);
+                str = str.trim();
+                return str === "" ? null : str;
+              }
+            }
+            var out = "";
+            for (var j = 0; j + 1 < h.length && j < 64; j += 2) {
+              var code = parseInt(h.slice(j, j + 2), 16);
+              if (code === 0) break;
+              if (code < 32 || code > 126) return null;
+              out += String.fromCharCode(code);
+            }
+            return out === "" ? null : out;
+          } catch (e) { return null; }
+        }
+        function decodeDecimals(hex) {
+          if (!hex || hex === "0x") return null;
+          var v = parseInt(hex, 16);
+          return isNaN(v) ? null : v;
+        }
+        function decodeSupply(hex, decimals) {
+          if (!hex || hex === "0x") return null;
+          try {
+            var raw = BigInt(hex);
+            var dec = (decimals == null ? 18 : decimals);
+            var div = 10n ** BigInt(dec);
+            var whole = raw / div;
+            var rem = raw % div;
+            return Number(whole) + Number(rem) / Number(div);
+          } catch (e) {
+            var n = parseInt(hex, 16);
+            return isNaN(n) ? null : n / Math.pow(10, decimals == null ? 18 : decimals);
+          }
+        }
+
+        function fetchLogs(fromBlock, toBlock) {
+          var calls = MANAGERS.map(function (m) {
+            return { method: "eth_getLogs", params: [{ address: m.address, topics: [INIT_TOPIC], fromBlock: toHex(fromBlock), toBlock: toHex(toBlock) }] };
+          });
+          return rpcBatch(calls).then(function (res) {
+            var all = [];
+            res.forEach(function (r, idx) {
+              if (r.error) throw new Error("eth_getLogs failed: " + (r.error.message || "error"));
+              var logs = r.result || [];
+              logs.forEach(function (log) { all.push({ manager: MANAGERS[idx], log: log }); });
+            });
+            return all;
+          });
+        }
+
+        function enrichLogs(entries) {
+          if (!entries.length) return Promise.resolve([]);
+          var uniq = {};
+          entries.forEach(function (en) {
+            var t = en.log.topics || [];
+            [t[2], t[3]].forEach(function (topic) {
+              if (!topic) return;
+              var a = addrFromHexPadded(topic);
+              if (!isZeroAddr(a)) uniq[a] = true;
+            });
+          });
+          var uniqAddrs = Object.keys(uniq);
+          var symCalls = uniqAddrs.map(function (a) {
+            return { method: "eth_call", params: [{ to: a, data: SEL.symbol }, "latest"] };
+          });
+          return rpcBatch(symCalls).then(function (symRes) {
+            var symbolByAddr = {};
+            uniqAddrs.forEach(function (a, i) {
+              symbolByAddr[a] = (symRes[i] && !symRes[i].error) ? decodeString(symRes[i].result) : null;
+            });
+            var byToken = {};
+            entries.forEach(function (en) {
+              var log = en.log;
+              var topics = log.topics || [];
+              if (topics.length < 4) return;
+              var c0 = addrFromHexPadded(topics[2]);
+              var c1 = addrFromHexPadded(topics[3]);
+              var cands = [c0, c1].filter(function (a) { return !isZeroAddr(a); });
+              if (!cands.length) return;
+              var token = null;
+              for (var i = 0; i < cands.length; i++) {
+                var sym = symbolByAddr[cands[i]];
+                if (sym && !EXCLUDED_SYMBOLS[String(sym).toUpperCase()]) { token = cands[i]; break; }
+              }
+              if (!token) token = cands[cands.length - 1];
+              var data = (log.data || "0x").slice(2);
+              var words = [];
+              for (var w = 0; w + 64 <= data.length; w += 64) words.push(data.slice(w, w + 64));
+              var hooks = words.length > 2 ? addrFromHexPadded(words[2]) : "";
+              var pad = HOOK_PAD[hooks] || null;
+              if (!pad && (en.manager.eleos || (log.address || "").toLowerCase() === ELEOS_MANAGER)) pad = "Eleos";
+              if (!pad) pad = "Independent";
+              var block = hexInt(log.blockNumber);
+              var cand = {
+                token: token, name: null, symbol: symbolByAddr[token] || null,
+                decimals: null, supply: null, launchpad: pad, block: block, ts: 0,
+                tx: log.transactionHash || "", pool_id: topics[1] || "",
+                _symFromPick: symbolByAddr[token] || null
+              };
+              if (!byToken[token] || byToken[token].block < block) byToken[token] = cand;
+            });
+            var picked = Object.keys(byToken).map(function (k) { return byToken[k]; })
+              .sort(function (a, b) { return b.block - a.block; }).slice(0, 200);
+            if (!picked.length) return [];
+            var calls = [];
+            picked.forEach(function (c) {
+              calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.name }, "latest"] });
+              calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.decimals }, "latest"] });
+              calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.totalSupply }, "latest"] });
+              if (!c._symFromPick) calls.push({ method: "eth_call", params: [{ to: c.token, data: SEL.symbol }, "latest"] });
+            });
+            return rpcBatch(calls).then(function (res) {
+              var idx = 0;
+              picked.forEach(function (c) {
+                var nameRes = res[idx++], decRes = res[idx++], supRes = res[idx++];
+                var symRes2 = null;
+                if (!c._symFromPick) symRes2 = res[idx++];
+                c.name = (nameRes && !nameRes.error) ? decodeString(nameRes.result) : null;
+                c.decimals = (decRes && !decRes.error) ? decodeDecimals(decRes.result) : null;
+                if (symRes2) c.symbol = (!symRes2.error) ? decodeString(symRes2.result) : c.symbol;
+                c.supply = (supRes && !supRes.error) ? decodeSupply(supRes.result, c.decimals) : null;
+                if (c.decimals == null) c.decimals = 18;
+              });
+              var blockSet = {};
+              picked.forEach(function (c) { blockSet[c.block] = true; });
+              var blocks = Object.keys(blockSet).map(Number);
+              var bCalls = blocks.map(function (b) {
+                return { method: "eth_getBlockByNumber", params: [toHex(b), false] };
+              });
+              return rpcBatch(bCalls).then(function (bRes) {
+                var tsByBlock = {};
+                blocks.forEach(function (b, i) {
+                  var r = bRes[i];
+                  tsByBlock[b] = (r && !r.error && r.result && r.result.timestamp) ? hexInt(r.result.timestamp) : 0;
+                });
+                return picked.map(function (c) {
+                  var readable = !!(c.name && c.symbol);
+                  var supplySane = (c.supply != null && c.supply >= 1e5 && c.supply <= 1e12);
+                  var known = c.launchpad !== "Independent";
+                  var score = 40 + (known ? 20 : 0) + (readable ? 20 : 0) + (supplySane ? 20 : 0);
+                  return {
+                    token: c.token,
+                    name: c.name || c.symbol || "(unnamed)",
+                    symbol: c.symbol || "?",
+                    decimals: c.decimals, supply: c.supply, launchpad: c.launchpad,
+                    block: c.block, ts: tsByBlock[c.block] || 0,
+                    tx: c.tx, pool_id: c.pool_id,
+                    checks: { known_launchpad: known, metadata_readable: readable, supply_sane: supplySane },
+                    score: score
+                  };
+                }).filter(function (l) { return l.ts > 0; })
+                  .sort(function (a, b) { return (b.block - a.block) || (b.ts - a.ts); })
+                  .slice(0, 200);
+              });
+            });
+          });
+        }
+
+        function fmtUpdatedAgo() {
+          if (!lastLiveAt) return "updated just now";
+          var secs = Math.floor((Date.now() - lastLiveAt) / 1000);
+          if (secs < 10) return "updated just now";
+          if (secs < 60) return "updated " + secs + "s ago";
+          return "updated " + Math.floor(secs / 60) + "m ago";
+        }
+        function setLiveUI() {
+          pillEl.classList.add("is-live");
+          pillEl.classList.remove("is-offline");
+          liveStatusEl.textContent = "● LIVE";
+          blockEl.textContent = fmtNum(liveHead);
+          snapshotLineEl.innerHTML =
+            '<span class="tag">Live</span>' +
+            '<span>Live from the Elysium chain · <span id="liveUpdated">' + esc(fmtUpdatedAgo()) + '</span></span>' +
+            '<span class="sep">·</span>' +
+            '<span>Block <span class="mono">' + fmtNum(liveHead) + '</span></span>' +
+            '<span class="sep">·</span>' +
+            '<span><span class="mono">' + fmtNum(launches.length) + '</span> launches recorded</span>';
+          document.getElementById("footSnap").textContent = "Live · Block " + fmtNum(liveHead) + " · " + fmtNum(launches.length) + " launches";
+          var note = document.getElementById("scanNote");
+          if (note) note.textContent = "Newest first. Live from the Elysium chain — this list refreshes as new pools are created. Tap a launch to open its full on-chain record.";
+        }
+        function setOfflineUI() {
+          if (isLive) return;
+          pillEl.classList.add("is-offline");
+          pillEl.classList.remove("is-live");
+          liveStatusEl.textContent = "Snapshot — live unavailable";
+        }
+        function applyLiveList(newList, head) {
+          launches = newList;
+          liveHead = head;
+          lastScanned = head;
+          lastLiveAt = Date.now();
+          if (launches.length) genAt = Math.max(genAt, launches[0].ts || 0);
+          isLive = true;
+          setLiveUI();
+          renderStatsAndChips();
+          render();
+        }
+
+        function connectLive() {
+          return rpcSingle("eth_blockNumber", []).then(function (headHex) {
+            var head = hexInt(headHex);
+            var from = Math.max(0, head - 18000);
+            return fetchLogs(from, head).then(function (logs) {
+              return { head: head, logs: logs };
+            }).catch(function () {
+              var halvedFrom = Math.max(0, head - 9000);
+              return fetchLogs(halvedFrom, head).then(function (logs) {
+                return { head: head, logs: logs };
+              });
+            });
+          }).then(function (r) {
+            return enrichLogs(r.logs).then(function (newList) {
+              if (!newList.length) throw new Error("Live scan returned no launches");
+              applyLiveList(newList, r.head);
+              startPolling();
+            });
+          }).catch(function () {
+            setOfflineUI();
+            if (retryTimer) clearTimeout(retryTimer);
+            retryTimer = setTimeout(connectLive, 60000);
+          });
+        }
+
+        function pollOnce() {
+          if (!isLive) return;
+          rpcSingle("eth_blockNumber", []).then(function (headHex) {
+            var head = hexInt(headHex);
+            if (head <= lastScanned) {
+              liveHead = head;
+              blockEl.textContent = fmtNum(head);
+              refreshAges();
+              var lu = document.getElementById("liveUpdated");
+              if (lu) lu.textContent = fmtUpdatedAgo();
+              return;
+            }
+            var from = lastScanned + 1;
+            fetchLogs(from, head).then(function (logs) {
+              lastScanned = head;
+              liveHead = head;
+              blockEl.textContent = fmtNum(head);
+              if (!logs.length) { refreshAges(); return; }
+              enrichLogs(logs).then(function (fresh) {
+                if (fresh.length) {
+                  var byToken = {};
+                  launches.forEach(function (l) { byToken[l.token.toLowerCase()] = l; });
+                  fresh.forEach(function (l) { byToken[l.token.toLowerCase()] = l; });
+                  launches = Object.keys(byToken).map(function (k) { return byToken[k]; })
+                    .sort(function (a, b) { return (b.block - a.block) || (b.ts - a.ts); })
+                    .slice(0, 200);
+                  lastLiveAt = Date.now();
+                  genAt = Math.max(genAt, launches[0].ts || 0);
+                  setLiveUI();
+                  renderStatsAndChips();
+                  render();
+                } else { refreshAges(); }
+              }).catch(function () { /* keep current live list */ });
+            }).catch(function () { /* keep lastScanned for next poll */ });
+          }).catch(function () { /* transient RPC failure — keep live list */ });
+        }
+        function startPolling() {
+          if (pollStarted) return;
+          pollStarted = true;
+          setInterval(pollOnce, 20000);
+          setInterval(function () {
+            if (!isLive) return;
+            var lu = document.getElementById("liveUpdated");
+            if (lu) lu.textContent = fmtUpdatedAgo();
+            refreshAges();
+          }, 5000);
+        }
+
+        renderStatsAndChips();
+        render();
+        connectLive();
+      })();
+    </script>
+  </body>
+</html>
