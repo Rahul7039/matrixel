@@ -87,7 +87,7 @@
         .brand-name { white-space: normal; }
         .chain-pill { font-size: 0.78rem; padding: 6px 12px; }
       }
-      @media (prefers-reduced-motion: reduce) { .dot { animation: none; } html { scroll-behavior: auto; } .detail, .detail > .d-grid, .chev { transition: none; } }
+      @media (prefers-reduced-motion: reduce) { .dot { animation: none; } html { scroll-behavior: auto; } .detail, .detail > .d-grid, .chev, .mkt .v, .d-item .v { transition: none; } }
 
       /* ---------- Intro ---------- */
       .intro { padding: 44px 0 8px; }
@@ -168,23 +168,6 @@
         .token-ca { margin-left: 0; }
       }
 
-      /* ---------- ZYLOS promo strip ---------- */
-      .zylos-strip {
-        margin-top: 12px; display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap;
-        background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-        padding: 10px 16px; font-size: 0.9rem;
-      }
-      .zylos-strip .z-text { flex: 1 1 260px; min-width: 0; color: var(--muted); }
-      .zylos-strip .z-text b { color: var(--teal); font-weight: 800; letter-spacing: 0.02em; }
-      .zylos-strip .z-btn {
-        flex: none; display: inline-flex; align-items: center; gap: 6px;
-        border: 1px solid var(--teal); color: var(--teal); background: var(--bg-2);
-        border-radius: 9px; padding: 7px 14px; font-size: 0.84rem; font-weight: 700;
-        text-decoration: none; min-height: 2.25rem;
-      }
-      .zylos-strip .z-btn:hover { background: var(--teal-deep); }
-      @media (max-width: 680px) { .zylos-strip { padding: 10px 14px; } }
-
       /* ---------- Scanner controls ---------- */
       .controls {
         background: var(--panel); border: 1px solid var(--line-soft); border-radius: 16px; padding: 16px; display: grid; gap: 14px;
@@ -211,6 +194,7 @@
       .chip:hover { border-color: var(--teal); }
       .slider-box { display: flex; align-items: center; gap: 12px; flex: 1 1 220px; }
       .slider-box label { font-size: 0.86rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+      .sort-label { font-size: 0.86rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
       .slider-box output { font-family: var(--mono); font-weight: 700; color: var(--teal); min-width: 3ch; text-align: right; }
       input[type="range"] { flex: 1; accent-color: var(--teal); height: 36px; cursor: pointer; }
       .toggle { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; cursor: pointer; color: var(--ink); font-size: 0.9rem; font-weight: 700; padding: 6px 2px; }
@@ -232,7 +216,7 @@
       .row-main {
         width: 100%; background: none; border: 0; color: inherit; text-align: left; cursor: pointer;
         display: grid; align-items: center; gap: 8px 16px; padding: 14px 18px;
-        grid-template-columns: minmax(160px, 1.5fr) 120px 74px 124px minmax(180px, 1.2fr) 54px 18px;
+        grid-template-columns: minmax(150px, 1.35fr) 112px 64px 106px 98px 98px minmax(150px, 1.05fr) 54px 18px;
       }
       .ident { min-width: 0; }
       .ident .nm { font-weight: 800; font-size: 1rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -243,6 +227,12 @@
       .pad-Ascend i { background: #ffd166; } .pad-Independent i { background: #8fa3b8; }
       .age, .supply { font-size: 0.88rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
       .supply { font-family: var(--mono); font-size: 0.84rem; }
+      .mkt { min-width: 0; overflow: hidden; }
+      .mkt .k { display: block; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--faint); line-height: 1.35; }
+      .mkt .v { display: inline-block; font-family: var(--mono); font-size: 0.86rem; font-weight: 700; color: var(--ink); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; border-radius: 6px; padding: 1px 5px; margin-left: -5px; }
+      .mkt .v, .d-item .v { transition: background-color .6s ease, color .6s ease; }
+      .flash-up { color: var(--teal) !important; background: rgba(46,230,168,.15); border-radius: 6px; transition: none; }
+      .flash-dn { color: var(--red) !important; background: rgba(255,112,112,.14); border-radius: 6px; transition: none; }
       .mini-checks { display: flex; gap: 6px; flex-wrap: wrap; }
       .mc { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; border-radius: 999px; padding: 3px 9px; border: 1px solid; white-space: nowrap; }
       .mc svg { width: 11px; height: 11px; flex: none; }
@@ -277,13 +267,13 @@
       .ext-link:hover { text-decoration: underline; }
       .ext-link svg { width: 13px; height: 13px; stroke: currentColor; }
 
-      @media (max-width: 900px) {
+      @media (max-width: 1080px) {
         .row-main { grid-template-columns: 1fr 54px 18px; grid-template-areas: "ident ring chev" "meta meta meta" "checks checks checks"; row-gap: 10px; }
         .ident { grid-area: ident; } .ring { grid-area: ring; } .chev { grid-area: chev; }
         .meta-line { grid-area: meta; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
         .mini-checks { grid-area: checks; }
       }
-      @media (min-width: 901px) { .meta-line { display: contents; } }
+      @media (min-width: 1081px) { .meta-line { display: contents; } }
 
       .empty { border: 1px dashed var(--line); border-radius: 14px; padding: 34px 20px; text-align: center; color: var(--muted); }
       .empty b { color: var(--ink); display: block; font-size: 1rem; margin-bottom: 4px; }
@@ -343,10 +333,6 @@
           <span class="ca-pill" id="matrixCa" title="0x579cbeb10eec7f2380f9e9e6bfa0e6033a5d9da7">0x579cbeb10eec7f2380f9e9e6bfa0e6033a5d9da7</span>
           <button type="button" class="ca-copy" id="matrixCaCopy" title="Copy contract address">Copy</button>
         </div>
-      </div>
-      <div class="zylos-strip" role="note" aria-label="ZYLOS token checker">
-        <span class="z-text"><b>NEW — ZYLOS</b> · Elysium Token Checker: paste any contract address, get a full on-chain report &amp; score</span>
-        <a class="z-btn" href="https://zylos-checker.netlify.app" target="_blank" rel="noopener">Open ZYLOS →</a>
       </div>
       <div class="intro">
         <h1>Every new Elysium launch, <span class="hl">checked on-chain.</span></h1>
@@ -420,6 +406,14 @@
               <label for="minScore">Minimum score</label>
               <input type="range" id="minScore" min="0" max="100" step="5" value="0" />
               <output id="minScoreOut" for="minScore">0</output>
+            </div>
+          </div>
+          <div class="controls-row">
+            <span class="sort-label">Sort by</span>
+            <div class="chips" id="sortChips" role="group" aria-label="Sort launches">
+              <button type="button" class="chip" data-sort="new" aria-pressed="true">Newest</button>
+              <button type="button" class="chip" data-sort="mcap" aria-pressed="false">Highest market cap</button>
+              <button type="button" class="chip" data-sort="liq" aria-pressed="false">Biggest liquidity</button>
             </div>
           </div>
         </div>
@@ -3510,11 +3504,190 @@
         var SEL = { name: "0x06fdde03", symbol: "0x95d89b41", decimals: "0x313ce567", totalSupply: "0x18160ddd" };
         var PADS = ["Montra", "Eleos", "Ascend", "Independent"];
 
+        /* ================= Market data: pool price / market cap / liquidity =================
+           Each launch's price is read live from its own Uniswap v4 pool:
+           the pool's state slot in the PoolManager is
+           keccak256(poolId || 6) (the `pools` mapping sits at slot 6),
+           word 0 packs slot0 (sqrtPriceX96 in the low 160 bits) and
+           word 3 holds the pool's active liquidity. Reads go through
+           the PoolManager's extsload(bytes32,uint256). The keccak
+           implementation below is verified against the chain's own
+           Initialize event topic hash. */
+        var ZERO_ADDR = "0x0000000000000000000000000000000000000000";
+        var USDC_ADDR = "0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65";
+        var WHYPE_ADDR = "0xba876237b0f021a6c6d852d6c26e107997cc5e81";
+        var EXTSLOADN_SEL = "35fd631a"; /* extsload(bytes32,uint256) */
+        /* Quote-currency metadata (symbol/decimals), seeded with the
+           chain's known quote assets and extended on-chain as new
+           quote currencies are met. */
+        var currencyMeta = {};
+        currencyMeta[ZERO_ADDR] = { symbol: "HYPE", decimals: 18 };
+        currencyMeta[WHYPE_ADDR] = { symbol: "WHYPE", decimals: 18 };
+        currencyMeta[USDC_ADDR] = { symbol: "USDC", decimals: 6 };
+        var hypeUsd = null; /* { rate, manager, poolId, hypeIs0, decU, at } */
+
+        var KECCAK_RC = [
+          0x0000000000000001n, 0x0000000000008082n, 0x800000000000808an, 0x8000000080008000n,
+          0x000000000000808bn, 0x0000000080000001n, 0x8000000080008081n, 0x8000000000008009n,
+          0x000000000000008an, 0x0000000000000088n, 0x0000000080008009n, 0x000000008000000an,
+          0x000000008000808bn, 0x800000000000008bn, 0x8000000000008089n, 0x8000000000008003n,
+          0x8000000000008002n, 0x8000000000000080n, 0x000000000000800an, 0x800000008000000an,
+          0x8000000080008081n, 0x8000000000008080n, 0x0000000080000001n, 0x8000000080008008n
+        ];
+        var KECCAK_ROT = [
+          [0, 36, 3, 41, 18], [1, 44, 10, 45, 2], [62, 6, 43, 15, 61],
+          [28, 55, 25, 21, 56], [27, 20, 39, 8, 14]
+        ];
+        var MASK64 = (1n << 64n) - 1n;
+        function keccakRot(x, n) {
+          if (!n) return x;
+          var b = BigInt(n);
+          return ((x << b) | (x >> (64n - b))) & MASK64;
+        }
+        function keccakF(st) {
+          var C = [], D = [], B = [], x, y;
+          for (var round = 0; round < 24; round++) {
+            for (x = 0; x < 5; x++) C[x] = st[x] ^ st[x + 5] ^ st[x + 10] ^ st[x + 15] ^ st[x + 20];
+            for (x = 0; x < 5; x++) D[x] = C[(x + 4) % 5] ^ keccakRot(C[(x + 1) % 5], 1);
+            for (x = 0; x < 5; x++) for (y = 0; y < 5; y++) st[x + 5 * y] ^= D[x];
+            for (x = 0; x < 25; x++) B[x] = 0n;
+            for (x = 0; x < 5; x++) for (y = 0; y < 5; y++) B[y + 5 * ((2 * x + 3 * y) % 5)] = keccakRot(st[x + 5 * y], KECCAK_ROT[x][y]);
+            for (x = 0; x < 5; x++) for (y = 0; y < 5; y++) st[x + 5 * y] = B[x + 5 * y] ^ ((~B[((x + 1) % 5) + 5 * y] & MASK64) & B[((x + 2) % 5) + 5 * y]);
+            st[0] ^= KECCAK_RC[round];
+          }
+        }
+        function keccak256(bytes) {
+          var rate = 136, st = [], i;
+          for (i = 0; i < 25; i++) st.push(0n);
+          var total = Math.ceil((bytes.length + 1) / rate) * rate;
+          var buf = new Uint8Array(total);
+          buf.set(bytes);
+          buf[bytes.length] = 1;
+          buf[total - 1] |= 0x80;
+          for (var off = 0; off < total; off += rate) {
+            for (var lane = 0; lane < rate / 8; lane++) {
+              var v = 0n;
+              for (var j = 7; j >= 0; j--) v = (v << 8n) | BigInt(buf[off + lane * 8 + j]);
+              st[lane] ^= v;
+            }
+            keccakF(st);
+          }
+          var out = new Uint8Array(32);
+          for (var k = 0; k < 4; k++) {
+            var lv = st[k];
+            for (var m = 0; m < 8; m++) { out[k * 8 + m] = Number(lv & 0xffn); lv >>= 8n; }
+          }
+          return out;
+        }
+        function poolStateSlot(poolId) {
+          var bytes = new Uint8Array(64);
+          var hex = String(poolId || "").replace(/^0x/, "");
+          for (var i = 0; i < 32 && i * 2 + 2 <= hex.length; i++) bytes[i] = parseInt(hex.substr(i * 2, 2), 16);
+          bytes[63] = 6; /* the PoolManager's `pools` mapping storage slot */
+          var h = keccak256(bytes);
+          var v = 0n;
+          for (var j = 0; j < 32; j++) v = (v << 8n) | BigInt(h[j]);
+          return v;
+        }
+        function slotHex(v) { return v.toString(16).padStart(64, "0"); }
+        function extsloadNCall(manager, baseSlot, n) {
+          return { method: "eth_call", params: [{ to: manager, data: "0x" + EXTSLOADN_SEL + slotHex(baseSlot) + slotHex(BigInt(n)) }, "latest"] };
+        }
+        /* extsload(bytes32,uint256) returns an ABI-encoded bytes32[]:
+           offset word, length word, then the values. Pool-state word 0
+           is slot0, word 3 is the active liquidity. */
+        function parsePoolStateWords(hex) {
+          if (!hex || hex === "0x") return null;
+          var h = String(hex).slice(2);
+          var words = [];
+          for (var i = 0; i + 64 <= h.length; i += 64) words.push(h.slice(i, i + 64));
+          if (words.length < 6 || parseInt(words[1], 16) < 4) return null;
+          var slot0 = BigInt("0x" + words[2]);
+          var liq = BigInt("0x" + words[5]) & ((1n << 128n) - 1n);
+          return { sqrtX96: slot0 & ((1n << 160n) - 1n), liquidity: liq };
+        }
+        function quoteKindOf(addr, sym) {
+          if (addr === ZERO_ADDR) return "hype";
+          var s = String(sym || "").toUpperCase();
+          if (s === "HYPE" || s === "WHYPE") return "hype";
+          if (s === "USDC" || s === "USDT") return "usd";
+          return "other";
+        }
+        /* Convert quote-denominated values into display values: USD
+           when the quote is a stablecoin or a HYPE/USD rate is known,
+           otherwise the quote amount itself (shown in HYPE / the quote
+           symbol — never an invented dollar figure). */
+        function applyRate(l) {
+          function conv(q) {
+            if (q == null || isNaN(q) || !isFinite(q)) return { v: null, usd: false };
+            if (l.quoteKind === "usd") return { v: q, usd: true };
+            if (l.quoteKind === "hype" && hypeUsd) return { v: q * hypeUsd.rate, usd: true };
+            return { v: q, usd: false };
+          }
+          var m = conv(l.mcapQ), t = conv(l.liqQ);
+          l.mcapV = m.v; l.mcapUsd = m.usd;
+          l.liqV = t.v; l.liqUsd = t.usd;
+        }
+        /* Price (quote per token, human units), market cap = price ×
+           total supply, and the pool's approximate value from its
+           virtual reserves (L/sqrtP and L*sqrtP — the standard
+           full-range approximation for active-liquidity TVL). */
+        function marketFromState(sqrtX96, liq, tokenIs0, decT, decQ, supply) {
+          var sqrtRaw = Number(sqrtX96) / Math.pow(2, 96);
+          if (!(sqrtRaw > 0) || !isFinite(sqrtRaw)) return null;
+          var priceRaw = sqrtRaw * sqrtRaw;
+          var price = (tokenIs0 ? priceRaw : 1 / priceRaw) * Math.pow(10, decT - decQ);
+          if (!(price > 0) || !isFinite(price)) return null;
+          var L = Number(liq);
+          var dec0 = tokenIs0 ? decT : decQ, dec1 = tokenIs0 ? decQ : decT;
+          var amt0 = L / sqrtRaw / Math.pow(10, dec0);
+          var amt1 = L * sqrtRaw / Math.pow(10, dec1);
+          var tokenAmt = tokenIs0 ? amt0 : amt1;
+          var quoteAmt = tokenIs0 ? amt1 : amt0;
+          return { price: price, mcapQ: supply != null ? price * supply : null, liqQ: quoteAmt + tokenAmt * price };
+        }
+        function storeMarket(l, sqrtX96, liq) {
+          if (!l.c0 || !l.c1 || !l.token) return;
+          var tokenIs0 = String(l.token).toLowerCase() === l.c0;
+          var qAddr = tokenIs0 ? l.c1 : l.c0;
+          var qMeta = currencyMeta[qAddr];
+          if (!qMeta || qMeta.decimals == null) return; /* never guess a quote currency's decimals */
+          l.quoteAddr = qAddr;
+          l.quoteSym = qMeta.symbol;
+          l.quoteKind = quoteKindOf(qAddr, qMeta.symbol);
+          var mm = marketFromState(sqrtX96, liq, tokenIs0, l.decimals != null ? l.decimals : 18, qMeta.decimals, l.supply);
+          if (!mm) { l.mcapQ = null; l.liqQ = null; }
+          else { l.mcapQ = mm.mcapQ; l.liqQ = mm.liqQ; }
+          applyRate(l);
+        }
+        function hypeRateFromState(st, hypeIs0, decU) {
+          var sqrtRaw = Number(st.sqrtX96) / Math.pow(2, 96);
+          if (!(sqrtRaw > 0) || !isFinite(sqrtRaw)) return null;
+          var priceRaw = sqrtRaw * sqrtRaw;
+          var rate = (hypeIs0 ? priceRaw : 1 / priceRaw) * Math.pow(10, 18 - decU);
+          if (!(rate > 0.01) || !(rate < 1e6) || !isFinite(rate)) return null;
+          return rate;
+        }
+        function fmtMoney(v, usd, sym) {
+          if (v == null || isNaN(v) || !isFinite(v)) return "—";
+          var pre = usd ? "$" : "", suf = usd ? "" : " " + (sym || "");
+          var a = Math.abs(v);
+          function t(x, d) { return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toString(); }
+          if (a >= 1e9) return pre + t(v / 1e9, 2) + "B" + suf;
+          if (a >= 1e6) return pre + t(v / 1e6, 2) + "M" + suf;
+          if (a >= 1e3) return pre + t(v / 1e3, 1) + "K" + suf;
+          if (a >= 1) return pre + t(v, 2) + suf;
+          if (a > 0) return pre + (a < 0.01 ? String(Number(v.toPrecision(2))) : t(v, 4)) + suf;
+          return pre + "0" + suf;
+        }
+        function mcapText(l) { return fmtMoney(l.mcapV, l.mcapUsd, l.quoteKind === "hype" ? "HYPE" : l.quoteSym); }
+        function liqText(l) { return fmtMoney(l.liqV, l.liqUsd, l.quoteKind === "hype" ? "HYPE" : l.quoteSym); }
+
         var launches = (DATA.launches || []).slice().sort(function (a, b) {
           return (b.block - a.block) || (b.ts - a.ts);
         });
         var genAt = DATA.generated_at || 0;
-        var state = { pad: "All", min: 0, verified: false, q: "" };
+        var state = { pad: "All", min: 0, verified: false, q: "", sort: "new" };
         var isLive = false;
         var liveHead = DATA.chain_block || 0;
         var lastScanned = DATA.chain_block || 0;
@@ -3629,6 +3802,15 @@
           toggle.setAttribute("aria-pressed", String(state.verified));
           render();
         });
+        var sortChipsEl = document.getElementById("sortChips");
+        sortChipsEl.addEventListener("click", function (e) {
+          var btn = e.target.closest(".chip"); if (!btn) return;
+          state.sort = btn.getAttribute("data-sort") || "new";
+          Array.prototype.forEach.call(sortChipsEl.querySelectorAll(".chip"), function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          render();
+        });
 
         function mcChip(pass, label) {
           return '<span class="mc ' + (pass ? "pass" : "fail") + '">' + (pass ? ICON_OK : ICON_NO) + esc(label) + "</span>";
@@ -3660,18 +3842,22 @@
             '<div class="d-item"><div class="k">Block</div><div class="v mono">' + fmtNum(l.block) + "</div></div>" +
             '<div class="d-item"><div class="k">Launched at</div><div class="v">' + fmtDateTime(l.ts) + "</div></div>" +
             '<div class="d-item"><div class="k">Total supply</div><div class="v mono">' + (l.supply == null ? "—" : fmtNum(Math.round(l.supply * 100) / 100)) + " " + esc(l.symbol || "") + " · " + esc(l.decimals) + " decimals</div></div>" +
+            '<div class="d-item"><div class="k">Market cap</div><div class="v d-mcap">' + mcapText(l) + "</div></div>" +
+            '<div class="d-item"><div class="k">Pool liquidity</div><div class="v d-liq">' + liqText(l) + "</div></div>" +
             '<div class="d-item"><div class="k">Score breakdown</div><div class="v">40 base ' +
               (c.known_launchpad ? "+ 20 launchpad " : "") + (c.metadata_readable ? "+ 20 readable " : "") + (c.supply_sane ? "+ 20 supply" : "") +
               ' = <b>' + l.score + " / 100</b></div></div>" +
             "</div></div>";
           var isNew = !!newMarks[(l.token || "").toLowerCase()];
-          return '<article class="row' + (isNew ? " is-new" : "") + '">' +
+          return '<article class="row' + (isNew ? " is-new" : "") + '" data-token="' + esc(String(l.token || "").toLowerCase()) + '">' +
             '<button type="button" class="row-main" aria-expanded="false">' +
               '<span class="ident"><span class="nm">' + esc(l.name || "(unnamed)") + (isNew ? '<span class="new-badge">NEW</span>' : "") + '</span><br><span class="sym">$' + esc(l.symbol || "?") + "</span></span>" +
               '<span class="meta-line">' +
                 '<span class="pad-badge pad-' + esc(l.launchpad) + '"><i></i>' + esc(l.launchpad) + "</span>" +
                 '<span class="age" data-ts="' + l.ts + '">' + fmtAge(l.ts) + "</span>" +
                 '<span class="supply">' + fmtSupply(l.supply) + " supply</span>" +
+                '<span class="mkt"><span class="k">Mkt Cap</span><span class="v v-mcap">' + mcapText(l) + '</span></span>' +
+                '<span class="mkt"><span class="k">Liquidity</span><span class="v v-liq">' + liqText(l) + '</span></span>' +
               "</span>" +
               '<span class="mini-checks">' + checks + "</span>" +
               ring(l.score) +
@@ -3679,7 +3865,7 @@
             "</button>" + detail + "</article>";
         }
 
-        function render() {
+        function visibleLaunches() {
           var rows = launches.filter(function (l) {
             if (state.pad !== "All" && l.launchpad !== state.pad) return false;
             if (state.verified && l.score !== 100) return false;
@@ -3690,11 +3876,65 @@
             }
             return true;
           });
+          if (state.sort === "mcap" || state.sort === "liq") {
+            var key = state.sort === "mcap" ? "mcapV" : "liqV";
+            rows.sort(function (a, b) {
+              var av = a[key], bv = b[key];
+              if (av == null && bv == null) return (b.block - a.block) || (b.ts - a.ts);
+              if (av == null) return 1; /* unpriced launches sink to the bottom */
+              if (bv == null) return -1;
+              if (bv !== av) return bv - av;
+              return (b.block - a.block) || (b.ts - a.ts);
+            });
+          }
+          return rows;
+        }
+
+        function render() {
+          var rows = visibleLaunches();
           listEl.innerHTML = rows.map(rowHTML).join("");
           emptyEl.hidden = rows.length > 0;
           countEl.innerHTML = "Showing <b>" + rows.length + "</b> of <b>" + launches.length + "</b> launches" +
             (state.verified ? " · verified only" : "") + (state.pad !== "All" ? " · " + esc(state.pad) : "") +
             (state.min > 0 ? " · score ≥ " + state.min : "");
+        }
+
+        /* In-place market updates: rewrite just the market-cap /
+           liquidity cells of a row that is already on screen (the row
+           node, its open detail panel and the scroll position are all
+           preserved), optionally flashing the value green/red. */
+        function setCellText(el, text, flash) {
+          if (!el) return;
+          if (el.textContent !== text) el.textContent = text;
+          if (flash) {
+            el.classList.remove("flash-up", "flash-dn");
+            void el.offsetWidth;
+            el.classList.add(flash);
+            setTimeout(function () { el.classList.remove(flash); }, 750);
+          }
+        }
+        function updateMarketCells(l, mcapFlash, liqFlash) {
+          var row = listEl.querySelector('.row[data-token="' + String(l.token).toLowerCase() + '"]');
+          if (!row) return;
+          setCellText(row.querySelector(".v-mcap"), mcapText(l), mcapFlash);
+          setCellText(row.querySelector(".v-liq"), liqText(l), liqFlash);
+          setCellText(row.querySelector(".d-mcap"), mcapText(l), mcapFlash);
+          setCellText(row.querySelector(".d-liq"), liqText(l), liqFlash);
+        }
+        /* Re-apply the active market-cap / liquidity ordering to the
+           rows already on screen by moving the existing DOM nodes —
+           no re-render, so open panels and scroll survive. */
+        function reorderDom() {
+          if (state.sort === "new") return;
+          var rows = visibleLaunches();
+          var order = {};
+          rows.forEach(function (l, i) { order[String(l.token).toLowerCase()] = i; });
+          var arts = Array.prototype.slice.call(listEl.querySelectorAll(".row"));
+          arts.sort(function (a, b) {
+            var ai = order[a.getAttribute("data-token")], bi = order[b.getAttribute("data-token")];
+            return (ai == null ? 1e9 : ai) - (bi == null ? 1e9 : bi);
+          });
+          arts.forEach(function (a) { listEl.appendChild(a); });
         }
 
         listEl.addEventListener("click", function (e) {
@@ -3976,7 +4216,10 @@
               var cand = {
                 token: token, name: null, symbol: null,
                 decimals: null, supply: null, launchpad: pad, block: block, ts: 0,
-                tx: log.transactionHash || "", pool_id: topics[1] || ""
+                tx: log.transactionHash || "", pool_id: topics[1] || "",
+                mgr: (log.address || "").toLowerCase(),
+                c0: topics[2] ? addrFromHexPadded(topics[2]) : null,
+                c1: topics[3] ? addrFromHexPadded(topics[3]) : null
               };
               if (!byToken[token] || byToken[token].block < block) byToken[token] = cand;
             });
@@ -4015,6 +4258,48 @@
                       c.supply = (supRes && !supRes.error) ? decodeSupply(supRes.result, c.decimals) : null;
                       if (c.decimals == null) c.decimals = 18;
                     });
+                    /* Market data in the same enrichment pass, so a
+                       launch shows its market cap the moment it lands:
+                       identify any quote currency not seen before, then
+                       read every pool's state (slot0 + liquidity) from
+                       its PoolManager with one multi-slot extsload per
+                       pool — all inside the same paced queue. */
+                    var qSet = {};
+                    slice.forEach(function (c) {
+                      var q = c.token === c.c0 ? c.c1 : c.c0;
+                      if (q && q !== ZERO_ADDR && !currencyMeta[q]) qSet[q] = true;
+                    });
+                    var qList = Object.keys(qSet);
+                    var mCalls = [], mPlan = [];
+                    qList.forEach(function (a) {
+                      mPlan.push({ q: a, part: "symbol" });
+                      mCalls.push({ method: "eth_call", params: [{ to: a, data: SEL.symbol }, "latest"] });
+                      mPlan.push({ q: a, part: "decimals" });
+                      mCalls.push({ method: "eth_call", params: [{ to: a, data: SEL.decimals }, "latest"] });
+                    });
+                    slice.forEach(function (c) {
+                      if (c.mgr && c.pool_id) {
+                        mPlan.push({ c: c });
+                        mCalls.push(extsloadNCall(c.mgr, poolStateSlot(c.pool_id), 4));
+                      }
+                    });
+                    return rpcBatch(mCalls, 2).then(function (mRes) {
+                      var mi = 0;
+                      mPlan.forEach(function (p) {
+                        var r = mRes[mi++];
+                        if (p.q) {
+                          var e = currencyMeta[p.q] || (currencyMeta[p.q] = { symbol: null, decimals: null });
+                          if (r && !r.error) {
+                            if (p.part === "symbol") e.symbol = decodeString(r.result);
+                            else e.decimals = decodeDecimals(r.result);
+                          }
+                        } else if (p.c) {
+                          if (r && !r.error) {
+                            var st = parsePoolStateWords(r.result);
+                            if (st) storeMarket(p.c, st.sqrtX96, st.liquidity);
+                          }
+                        }
+                      });
                     var blockSet = {};
                     slice.forEach(function (c) { blockSet[c.block] = true; });
                     var blocks = Object.keys(blockSet).map(Number);
@@ -4056,6 +4341,11 @@
                           decimals: c.decimals, supply: c.supply, launchpad: c.launchpad,
                           block: c.block, ts: ts,
                           tx: c.tx, pool_id: c.pool_id,
+                          mgr: c.mgr, c0: c.c0, c1: c.c1,
+                          mcapQ: c.mcapQ != null ? c.mcapQ : null, liqQ: c.liqQ != null ? c.liqQ : null,
+                          quoteKind: c.quoteKind || null, quoteSym: c.quoteSym || null,
+                          mcapV: c.mcapV != null ? c.mcapV : null, liqV: c.liqV != null ? c.liqV : null,
+                          mcapUsd: !!c.mcapUsd, liqUsd: !!c.liqUsd,
                           checks: { known_launchpad: known, metadata_readable: readable, supply_sane: supplySane },
                           score: score,
                           partial: partial
@@ -4063,6 +4353,7 @@
                       });
                       all = all.concat(launchesOut);
                       if (onSlice && launchesOut.length) onSlice(launchesOut);
+                    });
                     });
                   }).catch(function () {
                     /* One bad slice must never stall the rest of the
@@ -4083,6 +4374,7 @@
                         decimals: 18, supply: null, launchpad: c.launchpad,
                         block: c.block, ts: estimateBlockTs(c.block, {}),
                         tx: c.tx, pool_id: c.pool_id,
+                        mgr: c.mgr, c0: c.c0, c1: c.c1,
                         checks: { known_launchpad: known, metadata_readable: false, supply_sane: false },
                         score: 40 + (known ? 20 : 0),
                         partial: true
@@ -4165,6 +4457,164 @@
             if (changed) { renderStatsAndChips(); render(); }
           }).catch(function () { /* partial data stays until the next round */ })
           .then(function () { refillBusy = false; });
+        }
+
+        /* ================= Live market refresh =================
+           Every poll cycle, the pool state (slot0 price + active
+           liquidity) of the newest ~50 listed tokens is re-read through
+           the same paced queue — one multi-slot extsload per pool — and
+           the market-cap / liquidity cells are updated in place, with
+           a green/red flash when a value moves. If a refresh is still
+           running when the next cycle starts, that cycle simply skips:
+           fewer updates, never a burst. */
+        var marketBusy = false;
+        function refreshMarket() {
+          if (marketBusy || !isLive) return;
+          var targets = [];
+          for (var i = 0; i < launches.length && targets.length < 50; i++) {
+            var l = launches[i];
+            if (l.mgr && l.pool_id && l.c0 && l.c1) targets.push(l);
+          }
+          /* The HYPE/USD rate pool rides along in the same batch so
+             the rate itself stays live. */
+          if (hypeUsd && hypeUsd.poolId) targets.push({ ratePool: true, mgr: hypeUsd.manager, pool_id: hypeUsd.poolId });
+          if (!targets.length) return;
+          marketBusy = true;
+          var calls = [], metaPlan = [], needMeta = {};
+          targets.forEach(function (t) {
+            if (t.ratePool) return;
+            var q = String(t.token).toLowerCase() === t.c0 ? t.c1 : t.c0;
+            if (q && q !== ZERO_ADDR && (!currencyMeta[q] || currencyMeta[q].decimals == null)) needMeta[q] = true;
+          });
+          Object.keys(needMeta).forEach(function (a) {
+            metaPlan.push({ q: a, part: "symbol" });
+            calls.push({ method: "eth_call", params: [{ to: a, data: SEL.symbol }, "latest"] });
+            metaPlan.push({ q: a, part: "decimals" });
+            calls.push({ method: "eth_call", params: [{ to: a, data: SEL.decimals }, "latest"] });
+          });
+          var metaCount = calls.length;
+          targets.forEach(function (t) { calls.push(extsloadNCall(t.mgr, poolStateSlot(t.pool_id), 4)); });
+          rpcBatch(calls, 1).then(function (res) {
+            var mi = 0;
+            metaPlan.forEach(function (p) {
+              var r = res[mi++];
+              var e = currencyMeta[p.q] || (currencyMeta[p.q] = { symbol: null, decimals: null });
+              if (r && !r.error) {
+                if (p.part === "symbol") e.symbol = decodeString(r.result);
+                else e.decimals = decodeDecimals(r.result);
+              }
+            });
+            var anyChange = false;
+            targets.forEach(function (t, ti) {
+              var r = res[metaCount + ti];
+              if (!r || r.error) return;
+              var st = parsePoolStateWords(r.result);
+              if (!st) return;
+              if (t.ratePool) {
+                var rate = hypeRateFromState(st, hypeUsd.hypeIs0, hypeUsd.decU);
+                if (rate != null && rate !== hypeUsd.rate) {
+                  hypeUsd.rate = rate;
+                  hypeUsd.at = Date.now();
+                  launches.forEach(function (x) {
+                    if (x.quoteKind === "hype") { applyRate(x); updateMarketCells(x, null, null); }
+                  });
+                  anyChange = true;
+                }
+                return;
+              }
+              var prevM = t.mcapV, prevL = t.liqV;
+              storeMarket(t, st.sqrtX96, st.liquidity);
+              var mFlash = null, lFlash = null;
+              if (prevM != null && t.mcapV != null && prevM !== t.mcapV) mFlash = t.mcapV > prevM ? "flash-up" : "flash-dn";
+              if (prevL != null && t.liqV != null && prevL !== t.liqV) lFlash = t.liqV > prevL ? "flash-up" : "flash-dn";
+              if (prevM !== t.mcapV || prevL !== t.liqV) anyChange = true;
+              updateMarketCells(t, mFlash, lFlash);
+            });
+            if (anyChange) reorderDom();
+          }).catch(function () { /* a failed cycle is retried by the next one */ })
+          .then(function () { marketBusy = false; });
+        }
+
+        /* HYPE/USD rate discovery: find the pools pairing HYPE (native
+           or WHYPE) with USDC on either PoolManager via a wide
+           topic-filtered Initialize search, read each candidate's
+           state the same extsload way, and take the largest-liquidity
+           pool whose implied rate is sane (empty pools carry stale,
+           sometimes absurd slot0 prices — those are rejected). Runs in
+           the background through the paced queue; until it lands,
+           HYPE-quoted values simply display in HYPE. */
+        var hypeBusy = false, hypeLastTry = 0;
+        function refreshHypeRate(force) {
+          if (hypeBusy) return;
+          var now = Date.now();
+          if (!force && hypeUsd) return;
+          if (!force && now - hypeLastTry < 600000) return;
+          hypeBusy = true;
+          hypeLastTry = now;
+          rpcSingle("eth_blockNumber", []).then(function (headHex) {
+            var head = hexInt(headHex);
+            var calls = [];
+            var CH = 500000, SPAN = 4000000;
+            for (var end = head; end > head - SPAN; end -= CH) {
+              var from = Math.max(0, end - CH + 1);
+              [USDC_ADDR, WHYPE_ADDR].forEach(function (a) {
+                var pt = "0x" + "000000000000000000000000" + a.slice(2);
+                MANAGERS.forEach(function (m) {
+                  calls.push({ method: "eth_getLogs", params: [{ address: m.address, topics: [INIT_TOPIC, null, pt], fromBlock: toHex(from), toBlock: toHex(end) }] });
+                  calls.push({ method: "eth_getLogs", params: [{ address: m.address, topics: [INIT_TOPIC, null, null, pt], fromBlock: toHex(from), toBlock: toHex(end) }] });
+                });
+              });
+            }
+            calls.push({ method: "eth_call", params: [{ to: USDC_ADDR, data: SEL.decimals }, "latest"] });
+            return rpcBatch(calls, 1).then(function (res) {
+              var decRes = res[res.length - 1];
+              var decU = (decRes && !decRes.error) ? decodeDecimals(decRes.result) : null;
+              if (decU == null) decU = 6;
+              currencyMeta[USDC_ADDR] = { symbol: "USDC", decimals: decU };
+              var byPool = {};
+              res.slice(0, res.length - 1).forEach(function (r) {
+                if (!r || r.error || !r.result) return;
+                r.result.forEach(function (log) { if (log.topics && log.topics[1]) byPool[log.topics[1]] = log; });
+              });
+              var isHypeSide = function (a) { return a === ZERO_ADDR || a === WHYPE_ADDR; };
+              var cands = [];
+              Object.keys(byPool).forEach(function (pid) {
+                var log = byPool[pid];
+                var c0 = addrFromHexPadded(log.topics[2]), c1 = addrFromHexPadded(log.topics[3]);
+                if ((isHypeSide(c0) && c1 === USDC_ADDR) || (isHypeSide(c1) && c0 === USDC_ADDR)) {
+                  cands.push({ poolId: pid, manager: (log.address || "").toLowerCase(), hypeIs0: isHypeSide(c0), block: hexInt(log.blockNumber) });
+                }
+              });
+              return { cands: cands, decU: decU };
+            });
+          }).then(function (found) {
+            if (!found || !found.cands.length) return;
+            var cands = found.cands, decU = found.decU;
+            var calls = cands.map(function (c) { return extsloadNCall(c.manager, poolStateSlot(c.poolId), 4); });
+            return rpcBatch(calls, 1).then(function (res) {
+              var best = null;
+              cands.forEach(function (c, i) {
+                var r = res[i];
+                if (!r || r.error) return;
+                var st = parsePoolStateWords(r.result);
+                if (!st) return;
+                var rate = hypeRateFromState(st, c.hypeIs0, decU);
+                if (rate == null) return;
+                var L = Number(st.liquidity);
+                if (!best || L > best.L || (L === best.L && c.block > best.block)) {
+                  best = { rate: rate, manager: c.manager, poolId: c.poolId, hypeIs0: c.hypeIs0, decU: decU, L: L, block: c.block };
+                }
+              });
+              if (best) {
+                hypeUsd = { rate: best.rate, manager: best.manager, poolId: best.poolId, hypeIs0: best.hypeIs0, decU: best.decU, at: Date.now() };
+                launches.forEach(function (x) {
+                  if (x.quoteKind === "hype") { applyRate(x); updateMarketCells(x, null, null); }
+                });
+                reorderDom();
+              }
+            });
+          }).catch(function () { /* no rate this time — values stay in HYPE until a later retry */ })
+          .then(function () { hypeBusy = false; });
         }
 
         function fmtUpdatedAgo() {
@@ -4273,6 +4723,7 @@
             }).then(function () {
               startTimers();
               backfillWindow(r.head);
+              refreshHypeRate(true);
             });
           }).catch(function () {
             setOfflineUI();
@@ -4340,6 +4791,7 @@
           .then(function () {
             pollBusy = false;
             refillPartials();
+            refreshMarket();
           });
         }
         function schedulePoll() {
@@ -4366,7 +4818,10 @@
                 .then(function () { lastScanned = Math.max(lastScanned, head); });
             });
           }).catch(function () { /* keep current list */ })
-          .then(function () { rescanBusy = false; });
+          .then(function () {
+            rescanBusy = false;
+            if (!hypeUsd) refreshHypeRate(false);
+          });
         }
         function startTimers() {
           if (timersStarted) return;
